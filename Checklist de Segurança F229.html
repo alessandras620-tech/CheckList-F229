@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Plataforma SST F229 - Portalplast</title>
+  <style>
+    :root {
+      --verde: #009944;
+      --verde-escuro: #007a36;
+      --verde-claro: #e8f6ee;
+      --cinza: #6c757d;
+      --cinza-claro: #f8f9fa;
+      --cinza-borda: #ced4da;
+      --fundo: #eef2f5;
+      --vermelho: #dc3545;
+      --vermelho-claro: #fdecea;
+      --amarelo: #f59e0b;
+      --amarelo-claro: #fff8e6;
+      --azul: #0d6efd;
+      --texto: #212529;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--fundo);
+      color: var(--texto);
+      padding-bottom: 80px;
+    }
+
+    /* TOPBAR DA PLATAFORMA */
+    .app-topbar {
+      background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-topbar-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .app-topbar-sub {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .draft-badge {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    /* BARRA DE NAVEGAÇÃO INFERIOR (ESTILO APP MOBILE) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid #dee2e6;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 100;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cinza);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      border-top: 3px solid transparent;
+    }
+
+    .nav-btn span.nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--verde-escuro);
+      border-top-color: var(--verde);
+      background: var(--verde-claro);
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid var(--verde);
+    }
+
+    h2 {
+      font-size: 16px;
+      color: var(--verde-escuro);
+      margin: 0 0 12px 0;
+      border-bottom: 2px solid var(--verde-claro);
+      padding-bottom: 6px;
+    }
+
+    /* CABEÇALHO DOCUMENTO F229 */
+    .doc-header {
+      border: 1.5px solid #adb5bd;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .doc-header-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px;
+      background: #fff;
+      border-bottom: 1px solid #adb5bd;
+      text-align: center;
+    }
+
+    .logo-box img {
+      max-height: 68px;
+      max-width: 100%;
+      object-fit: contain;
+      display: none;
+      margin-bottom: 6px;
+    }
+
+    .logo-placeholder {
+      color: var(--cinza);
+      font-size: 12px;
+      padding: 8px 12px;
+      border: 1px dashed #ccc;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .btn-logo {
+      background: var(--cinza);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .doc-title-bar {
+      background: var(--verde-escuro);
+      color: #fff;
+      text-align: center;
+      padding: 9px 8px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .doc-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #f8f9fa;
+      font-size: 12px;
+      border-top: 1px solid #adb5bd;
+    }
+
+    .doc-meta-cell {
+      padding: 7px;
+      border-right: 1px solid #dee2e6;
+      text-align: center;
+    }
+
+    .doc-meta-cell:last-child {
+      border-right: none;
+    }
+
+    .doc-meta-cell span {
+      display: block;
+      font-size: 10px;
+      color: var(--cinza);
+      text-transform: uppercase;
+    }
+
+    /* INPUTS */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #343a40;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    input[type="week"],
+    input[type="month"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--cinza-borda);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 65px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* SCORE BAR */
+    .score-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--verde-claro);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      border: 1px solid #b7e4c7;
+    }
+
+    .score-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--verde-escuro);
+    }
+
+    /* CHECKLIST ITEMS */
+    .check-item {
+      border: 1px solid #dee2e6;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .check-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .status-btn {
+      padding: 10px 6px;
+      border: 1px solid var(--cinza-borda);
+      background: #f8f9fa;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #495057;
+    }
+
+    .status-btn.active-c {
+      background: var(--verde);
+      color: #fff;
+      border-color: var(--verde);
+    }
+
+    .status-btn.active-nc {
+      background: var(--vermelho);
+      color: #fff;
+      border-color: var(--vermelho);
+    }
+
+    .status-btn.active-na {
+      background: var(--cinza);
+      color: #fff;
+      border-color: var(--cinza);
+    }
+
+    .nc-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--vermelho-claro);
+      border-left: 4px solid var(--vermelho);
+      border-radius: 6px;
+    }
+
+    .nc-box.open {
+      display: block;
+    }
+
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #842029;
+      margin-bottom: 10px;
+    }
+
+    .checkbox-inline input {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* EVIDÊNCIAS FOTOGRÁFICAS (4 POR TÓPICO) */
+    .evidencias-box {
+      margin-top: 14px;
+      padding: 12px;
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 10px;
+    }
+
+    .evidencias-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .evidencias-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #343a40;
+    }
+
+    .btn-add-foto {
+      background: var(--verde);
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-add-foto:disabled {
+      background: #adb5bd;
+      cursor: not-allowed;
+    }
+
+    .foto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 450px) {
+      .foto-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .foto-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid #ced4da;
+      border-radius: 8px;
+      padding: 6px;
+    }
+
+    .foto-card img {
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .foto-caption-input {
+      margin-top: 6px;
+      padding: 6px 8px !important;
+      font-size: 12px !important;
+    }
+
+    .btn-rem-foto {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(220, 53, 69, 0.92);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 26px;
+      padding: 0;
+    }
+
+    /* ASSINATURAS */
+    canvas.sig-pad {
+      width: 100%;
+      height: 140px;
+      border: 1px solid var(--cinza-borda);
+      border-radius: 8px;
+      background: #fff;
+      touch-action: none;
+      display: block;
+    }
+
+    .btn-clear-sig {
+      margin-top: 6px;
+      background: transparent;
+      border: 1px solid var(--cinza);
+      color: var(--cinza);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* BOTÕES AÇÃO FORMULÁRIO */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--verde);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--verde-escuro);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      background: #fff;
+      color: var(--vermelho);
+      border: 1px solid var(--vermelho);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= DASHBOARD STYLES ================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      border-left: 4px solid var(--verde);
+    }
+
+    .kpi-card.kpi-red {
+      border-left-color: var(--vermelho);
+    }
+
+    .kpi-card.kpi-blue {
+      border-left-color: var(--azul);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--cinza);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: #212529;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--cinza);
+      margin-top: 2px;
+    }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: #e9ecef;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-fill-green {
+      background: var(--verde);
+      height: 100%;
+    }
+
+    .bar-fill-red {
+      background: var(--vermelho);
+      height: 100%;
+    }
+
+    /* LISTA DE NCs E HISTÓRICO */
+    .nc-list-item {
+      border: 1px solid #dee2e6;
+      border-left: 4px solid var(--vermelho);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .nc-list-item.resolvida {
+      border-left-color: var(--verde);
+      background: #f9fdfb;
+      opacity: 0.85;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+
+    .tag-red { background: var(--vermelho-claro); color: var(--vermelho); }
+    .tag-green { background: var(--verde-claro); color: var(--verde-escuro); }
+    .tag-yellow { background: var(--amarelo-claro); color: #92400e; }
+    .tag-gray { background: #e9ecef; color: #495057; }
+
+    .btn-sm {
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-sm-green {
+      background: var(--verde);
+      color: #fff;
+    }
+
+    .btn-sm-outline {
+      background: #fff;
+      border-color: var(--cinza-borda);
+      color: #343a40;
+    }
+
+    .btn-sm-red {
+      background: #fff;
+      border-color: var(--vermelho);
+      color: var(--vermelho);
+    }
+
+    .hist-card {
+      border: 1px solid #dee2e6;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .hist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .hist-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--cinza);
+      font-size: 14px;
+    }
+
+    /* ================= ÁREA DE IMPRESSÃO / PDF ================= */
+    #printSheet {
+      display: none;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+        margin: 0;
+      }
+      #appShell {
+        display: none !important;
+      }
+      #printSheet {
+        display: block !important;
+        width: 100%;
+        color: #111;
+        font-size: 11px;
+      }
+      .p-header-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10px;
+      }
+      .p-header-table td, .p-header-table th {
+        border: 1px solid #333;
+        padding: 6px;
+        text-align: center;
+      }
+      .p-meta-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+        font-size: 11px;
+      }
+      .p-meta-table td {
+        border: 1px solid #999;
+        padding: 5px 8px;
+        text-align: left;
+      }
+      .p-topic-block {
+        margin-bottom: 14px;
+        page-break-inside: auto;
+      }
+      .p-topic-title {
+        background: #007a36;
+        color: #fff;
+        font-weight: 800;
+        padding: 6px 8px;
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+      .p-check-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 8px;
+      }
+      .p-check-table td, .p-check-table th {
+        border: 1px solid #bbb;
+        padding: 5px 7px;
+        vertical-align: top;
+      }
+      .p-status-c { background: #e8f6ee; color: #007a36; font-weight: 800; text-align: center; }
+      .p-status-nc { background: #fdecea; color: #dc3545; font-weight: 800; text-align: center; }
+      .p-status-na { background: #f1f3f5; color: #495057; font-weight: 700; text-align: center; }
+      .p-status-pend { background: #fff3cd; color: #856404; font-weight: 700; text-align: center; }
+      .p-photo-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 6px;
+        margin-bottom: 10px;
+      }
+      .p-photo-item {
+        border: 1px solid #ccc;
+        padding: 4px;
+        text-align: center;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .p-photo-item img {
+        width: 100%;
+        max-height: 210px;
+        object-fit: contain;
+      }
+      .p-sig-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 14px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .p-sig-box {
+        border: 1px solid #999;
+        padding: 8px;
+        text-align: center;
+      }
+      .p-sig-box img {
+        height: 85px;
+        max-width: 100%;
+        object-fit: contain;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INTERFACE INTERATIVA DA PLATAFORMA -->
+  <div id="appShell">
+    <header class="app-topbar">
+      <div>
+        <div class="app-topbar-title">PORTALPLAST SST — F229</div>
+        <div class="app-topbar-sub">Plataforma de Inspeção Semanal de Segurança</div>
+      </div>
+      <div id="draftIndicator" class="draft-badge">Rascunho automático</div>
+    </header>
+
+    <div class="container">
+      <!-- ================= ABA 1: NOVA INSPEÇÃO ================= -->
+      <section id="viewForm" class="view-section active">
+        <div class="card">
+          <div class="doc-header">
+            <div class="doc-header-top logo-box">
+              <img id="logoPreview" alt="Logo Portalplast" />
+              <div id="logoPlaceholder" class="logo-placeholder">
+                Espaço reservado para o logotipo da <strong>Portalplast</strong>
+              </div>
+              <input type="file" id="logoInput" accept="image/*" style="display:none" />
+              <button type="button" class="btn-logo" onclick="document.getElementById('logoInput').click()">
+                Carregar / Alterar Logo
+              </button>
+              <div style="font-size:11px; color:#555; margin-top:5px;">
+                PORTALPLAST — IND. E COM. DE LAMINADOS PLÁSTICOS LTDA.
+              </div>
+            </div>
+
+            <div class="doc-title-bar">CHECKLIST SEMANAL DE SEGURANÇA</div>
+
+            <div class="doc-meta-grid">
+              <div class="doc-meta-cell">
+                <span>Código</span>
+                <strong>F229</strong>
+              </div>
+              <div class="doc-meta-cell">
+                <span>Data de Revisão</span>
+                <strong>29/12/2026</strong>
+              </div>
+              <div class="doc-meta-cell">
+                <span>Protocolo</span>
+                <strong id="protocoloText">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="score-bar">
+            <div>
+              <div style="font-size:12px; color:#444;">Conformidade desta Inspeção</div>
+              <div id="scoreText" class="score-num">100%</div>
+            </div>
+            <div style="text-align:right; font-size:12px;">
+              <div>Conformes: <strong id="countC">0</strong></div>
+              <div style="color:var(--vermelho);">Não Conformes: <strong id="countNC">0</strong></div>
+              <div>Pendentes: <strong id="countPend">0</strong></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="responsavel">Responsável pela Inspeção</label>
+            <input type="text" id="responsavel" value="Técnica em Segurança do Trabalho - Alessandra Soares da Silva" oninput="salvarRascunho()" />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="dataInspecao">Data da Inspeção</label>
+              <input type="date" id="dataInspecao" onchange="salvarRascunho()" />
+            </div>
+            <div class="form-group">
+              <label for="horaInspecao">Hora</label>
+              <input type="time" id="horaInspecao" onchange="salvarRascunho()" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="semanaRef">Semana de Referência</label>
+              <input type="week" id="semanaRef" onchange="salvarRascunho()" />
+            </div>
+            <div class="form-group">
+              <label for="turno">Turno</label>
+              <select id="turno" onchange="salvarRascunho()">
+                <option>1º Turno (Manhã)</option>
+                <option>2º Turno (Tarde)</option>
+                <option>3º Turno (Noite)</option>
+                <option>Geral / Todos os Turnos</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="setor">Setor Inspecionado *</label>
+              <select id="setor" onchange="salvarRascunho()">
+                <option value="">Selecione o setor...</option>
+                <option>Extrusão</option>
+                <option>Laminação</option>
+                <option>Corte e Rebobinamento</option>
+                <option>Impressão / Flexografia</option>
+                <option>Expedição / Almoxarifado</option>
+                <option>Manutenção</option>
+                <option>Recuperação / Aglutinação</option>
+                <option>Área Externa / Pátio</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="equipamento">Máquina / Linha / Local</label>
+              <input type="text" id="equipamento" placeholder="Ex: Extrusora 02 / Corredor B" oninput="salvarRascunho()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TÓPICOS GERADOS VIA JS -->
+        <div id="checklistContainer"></div>
+
+        <!-- CONCLUSÃO E ASSINATURAS -->
+        <div class="card">
+          <h2>Conclusão e Assinaturas</h2>
+          <div class="form-group">
+            <label for="obsGerais">Parecer Técnico / Observações Gerais</label>
+            <textarea id="obsGerais" placeholder="Registre boas práticas, recomendações ou paralisações..." oninput="salvarRascunho()"></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Assinatura — Alessandra Soares da Silva (TST)</label>
+              <canvas id="sigInspetor" class="sig-pad"></canvas>
+              <button type="button" class="btn-clear-sig" onclick="limparAssinatura('sigInspetor')">Limpar Assinatura</button>
+            </div>
+
+            <div class="form-group">
+              <label>Assinatura — Líder / Supervisor do Setor</label>
+              <canvas id="sigLider" class="sig-pad"></canvas>
+              <button type="button" class="btn-clear-sig" onclick="limparAssinatura('sigLider')">Limpar Assinatura</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-primary" onclick="salvarInspecao(true)">
+            Salvar na Plataforma e Gerar PDF
+          </button>
+          <button type="button" class="btn-secondary" onclick="salvarInspecao(false)">
+            Salvar Inspeção no Dashboard (Sem PDF agora)
+          </button>
+          <button type="button" class="btn-reset" onclick="resetarRascunho()">
+            Limpar Rascunho Atual
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= ABA 2: DASHBOARD GERENCIAL ================= -->
+      <section id="viewDashboard" class="view-section">
+        <div class="card" style="padding:12px 16px;">
+          <div class="grid-2" style="align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="dashFiltroSetor">Filtrar por Setor</label>
+              <select id="dashFiltroSetor" onchange="renderizarDashboard()">
+                <option value="TODOS">Todos os Setores</option>
+                <option>Extrusão</option>
+                <option>Laminação</option>
+                <option>Corte e Rebobinamento</option>
+                <option>Impressão / Flexografia</option>
+                <option>Expedição / Almoxarifado</option>
+                <option>Manutenção</option>
+                <option>Recuperação / Aglutinação</option>
+                <option>Área Externa / Pátio</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="dashFiltroMes">Filtrar por Mês</label>
+              <input type="month" id="dashFiltroMes" onchange="renderizarDashboard()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- KPIs PRINCIPAIS -->
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-blue">
+            <div class="kpi-label">Inspeções Realizadas</div>
+            <div id="kpiTotalInspecoes" class="kpi-value">0</div>
+            <div class="kpi-sub">Registros F229</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Conformidade Geral</div>
+            <div id="kpiPctConformidade" class="kpi-value">0%</div>
+            <div class="kpi-sub">Média dos itens avaliados</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Itens Conformes</div>
+            <div id="kpiTotalC" class="kpi-value" style="color:var(--verde-escuro);">0</div>
+            <div class="kpi-sub">Total em conformidade</div>
+          </div>
+          <div class="kpi-card kpi-red">
+            <div class="kpi-label">Não Conformidades</div>
+            <div id="kpiTotalNC" class="kpi-value" style="color:var(--vermelho);">0</div>
+            <div id="kpiSubNC" class="kpi-sub">0 abertas / 0 resolvidas</div>
+          </div>
+        </div>
+
+        <!-- GRÁFICO ROSCA: CONFORMIDADE VS NÃO CONFORMIDADE -->
+        <div class="card">
+          <h2>Visão Geral: Conformidade vs. Não Conformidade</h2>
+          <div id="donutContainer" class="donut-wrap"></div>
+        </div>
+
+        <!-- DESEMPENHO POR SETOR -->
+        <div class="card">
+          <h2>Inspeções e Conformidade por Setor</h2>
+          <div id="setoresChart"></div>
+        </div>
+
+        <!-- TÓPICOS MAIS CRÍTICOS -->
+        <div class="card">
+          <h2>Não Conformidades por Tópico</h2>
+          <div id="topicosChart"></div>
+        </div>
+
+        <!-- PAINEL DE TRATATIVA DE NÃO CONFORMIDADES -->
+        <div class="card">
+          <h2>Controle de Não Conformidades Lançadas</h2>
+          <div id="ncTrackerList"></div>
+        </div>
+      </section>
+
+      <!-- ================= ABA 3: HISTÓRICO & BACKUP ================= -->
+      <section id="viewHistorico" class="view-section">
+        <div class="card">
+          <h2>Backup e Segurança dos Dados</h2>
+          <p style="font-size:13px; color:#555; margin-top:0;">
+            Todas as inspeções e fotos ficam armazenadas neste aparelho. Exporte um backup semanalmente para guardar no Google Drive ou computador.
+          </p>
+          <div class="grid-2">
+            <button type="button" class="btn-primary" style="padding:10px; font-size:13px;" onclick="exportarBackup()">
+              Exportar Backup (.json)
+            </button>
+            <button type="button" class="btn-secondary" style="padding:10px; font-size:13px;" onclick="document.getElementById('importInput').click()">
+              Importar Backup (.json)
+            </button>
+            <input type="file" id="importInput" accept=".json,application/json" style="display:none" onchange="importarBackup(this)" />
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Histórico de Inspeções F229 (<span id="histCount">0</span>)</h2>
+          <div class="form-group">
+            <input type="text" id="histBusca" placeholder="Buscar por setor, protocolo, máquina ou data..." oninput="renderizarHistorico()" />
+          </div>
+          <div id="historicoList"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MENU INFERIOR -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" id="navForm" onclick="mudarAba('Form')">
+        <span class="nav-icon">📝</span>
+        <span>Nova Inspeção</span>
+      </button>
+      <button type="button" class="nav-btn" id="navDashboard" onclick="mudarAba('Dashboard')">
+        <span class="nav-icon">📊</span>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="nav-btn" id="navHistorico" onclick="mudarAba('Historico')">
+        <span class="nav-icon">📁</span>
+        <span>Histórico / PDF</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- FOLHA OFICIAL DE IMPRESSÃO / PDF (VISÍVEL APENAS NA IMPRESSÃO) -->
+  <div id="printSheet"></div>
+
+  <script>
+    const DB_NAME = "PortalplastSST_DB";
+    const DB_VERSION = 1;
+    const MAX_FOTOS_TOPICO = 4;
+
+    const categorias = [
+      {
+        titulo: "TÓPICO 1 — EPIs e Proteção Pessoal",
+        itens: [
+          "Colaboradores utilizando protetor auricular nas áreas ruidosas?",
+          "Uso obrigatório de óculos de segurança e calçado com biqueira?",
+          "Uso de luvas anticorte ao manusear lâminas, estiletes ou bordas de bobinas?",
+          "Estiletes utilizados possuem trava/lâmina retrátil de segurança?",
+          "Uso de respirador adequado em áreas com tintas, colas ou solventes (se aplicável)?"
+        ]
+      },
+      {
+        titulo: "TÓPICO 2 — Máquinas e Equipamentos (NR-12)",
+        itens: [
+          "Cilindros, rolos tracionadores, engrenagens e polias possuem proteção fixa ou intertravada?",
+          "Botões de parada de emergência estão visíveis, desobstruídos e testados?",
+          "Aterramento contra eletricidade estática das extrusoras/laminadoras está íntegro?",
+          "Zonas quentes (cabeçotes, resistências) possuem isolamento/sinalização de risco térmico?",
+          "Cabos elétricos e painéis estão fechados, trancados e sem fios expostos?"
+        ]
+      },
+      {
+        titulo: "TÓPICO 3 — Movimentação de Bobinas e Cargas",
+        itens: [
+          "Talhas, pontes rolantes e cintas de içamento de bobinas sem avarias ou desgaste?",
+          "Empilhamento de paletes e bobinas está estável, sem risco de tombamento?",
+          "Empilhadeiras e transpaleteiras com buzina, giroflex, cinto e operador habilitado?"
+        ]
+      },
+      {
+        titulo: "TÓPICO 4 — Combate a Incêndio e Produtos Químicos",
+        itens: [
+          "Extintores de incêndio e hidrantes desobstruídos, sinalizados e dentro da validade?",
+          "Produtos químicos (solventes, adesivos, tintas) em local ventilado e com bacia de contenção?",
+          "FISPQ/FDS dos produtos químicos disponíveis e legíveis no setor?"
+        ]
+      },
+      {
+        titulo: "TÓPICO 5 — Organização (5S), Piso e Rotas de Fuga",
+        itens: [
+          "Piso seco e livre de grânulos plásticos (resina), óleo ou aparas escorregadias?",
+          "Corredores de circulação e saídas de emergência totalmente livres e sinalizadas?",
+          "Iluminação e ventilação/exaustão do setor estão adequadas?"
+        ]
+      },
+      {
+        titulo: "TÓPICO 6 — Ergonomia (NR-17), LOTO e Utilidades",
+        itens: [
+          "Movimentação manual de bobinas/tubetes respeita limites ergonômicos ou usa auxílio mecânico?",
+          "Máquinas em manutenção/setup possuem bloqueio e etiquetagem (LOTO)?",
+          "Área de compressores (NR-13) e cilindros de gás (GLP) sinalizada e sem vazamentos?"
+        ]
+      }
+    ];
+
+    let db = null;
+    let logoBase64 = "";
+    let respostas = {};
+    let fotosTopicos = {};
+    let draftSaveTimeout = null;
+
+    // ================= BANCO DE DADOS INDEXEDDB =================
+    function abrirDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains("inspections")) {
+            database.createObjectStore("inspections", { keyPath: "id" });
+          }
+          if (!database.objectStoreNames.contains("kv")) {
+            database.createObjectStore("kv", { keyPath: "key" });
+          }
+        };
+        req.onsuccess = (e) => {
+          db = e.target.result;
+          resolve(db);
+        };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function dbPut(storeName, value) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, "readwrite");
+        const req = tx.objectStore(storeName).put(value);
+        req.onsuccess = () => resolve();
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function dbGet(storeName, key) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, "readonly");
+        const req = tx.objectStore(storeName).get(key);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function dbGetAll(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, "readonly");
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function dbDelete(storeName, key) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, "readwrite");
+        const req = tx.objectStore(storeName).delete(key);
+        req.onsuccess = () => resolve();
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    // ================= NAVEGAÇÃO ENTRE ABAS =================
+    function mudarAba(aba) {
+      document.querySelectorAll(".view-section").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((el) => el.classList.remove("active"));
+
+      document.getElementById(`view${aba}`).classList.add("active");
+      document.getElementById(`nav${aba}`).classList.add("active");
+      window.scrollTo(0, 0);
+
+      if (aba === "Dashboard") renderizarDashboard();
+      if (aba === "Historico") renderizarHistorico();
+    }
+
+    // ================= LOGO =================
+    document.getElementById("logoInput").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function (evt) {
+        logoBase64 = evt.target.result;
+        aplicarLogoUI(logoBase64);
+        await dbPut("kv", { key: "logo", value: logoBase64 });
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function aplicarLogoUI(src) {
+      const img = document.getElementById("logoPreview");
+      const ph = document.getElementById("logoPlaceholder");
+      if (src) {
+        img.src = src;
+        img.style.display = "block";
+        ph.style.display = "none";
+      } else {
+        img.style.display = "none";
+        ph.style.display = "block";
+      }
+    }
+
+    // ================= INICIALIZAÇÃO FORMULÁRIO =================
+    function preencherCabecalhoNovo() {
+      const agora = new Date();
+      document.getElementById("dataInspecao").value = agora.toISOString().split("T")[0];
+      document.getElementById("horaInspecao").value = agora.toTimeString().slice(0, 5);
+
+      const d = new Date(Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+      document.getElementById("semanaRef").value = `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
+
+      const prot = `F229-${agora.getFullYear()}${String(agora.getMonth() + 1).padStart(2, "0")}${String(agora.getDate()).padStart(2, "0")}-${String(agora.getHours()).padStart(2, "0")}${String(agora.getMinutes()).padStart(2, "0")}${String(agora.getSeconds()).padStart(2, "0")}`;
+      document.getElementById("protocoloText").innerText = prot;
+    }
+
+    function criarEstruturaChecklist() {
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = "";
+      respostas = {};
+      fotosTopicos = {};
+
+      categorias.forEach((cat, cIdx) => {
+        fotosTopicos[cIdx] = [];
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h2>${cat.titulo}</h2>`;
+
+        cat.itens.forEach((texto, iIdx) => {
+          const id = `item_${cIdx}_${iIdx}`;
+          respostas[id] = {
+            id,
+            topicoIdx: cIdx,
+            topicoTitulo: cat.titulo,
+            pergunta: texto,
+            status: null,
+            obs: "",
+            criticidade: "Média",
+            responsavelAcao: "",
+            prazo: "",
+            reincidente: false,
+            resolvida: false
+          };
+
+          const itemDiv = document.createElement("div");
+          itemDiv.className = "check-item";
+          itemDiv.innerHTML = `
+            <div class="check-title">${texto}</div>
+            <div class="btn-group">
+              <button type="button" class="status-btn" id="${id}_C" onclick="marcarStatus('${id}', 'C')">Conforme</button>
+              <button type="button" class="status-btn" id="${id}_NC" onclick="marcarStatus('${id}', 'NC')">Não Conforme</button>
+              <button type="button" class="status-btn" id="${id}_NA" onclick="marcarStatus('${id}', 'NA')">N/A</button>
+            </div>
+
+            <div class="nc-box" id="${id}_ncBox">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="${id}_reinc" onchange="respostas['${id}'].reincidente = this.checked; salvarRascunho();" />
+                Item reincidente da inspeção anterior?
+              </label>
+
+              <div class="form-group">
+                <label>Descrição da Não Conformidade / Ação Imediata:</label>
+                <textarea id="${id}_obs" placeholder="Descreva o desvio encontrado..." oninput="respostas['${id}'].obs = this.value; salvarRascunho();"></textarea>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Criticidade:</label>
+                  <select id="${id}_crit" onchange="respostas['${id}'].criticidade = this.value; salvarRascunho();">
+                    <option value="Baixa">Baixa</option>
+                    <option value="Média" selected>Média</option>
+                    <option value="Alta (Risco Grave)">Alta (Risco Grave)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Prazo para Correção:</label>
+                  <input type="date" id="${id}_prazo" onchange="respostas['${id}'].prazo = this.value; salvarRascunho();" />
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Responsável pela Correção:</label>
+                <input type="text" id="${id}_respAcao" placeholder="Ex: Manutenção / Líder do Setor" oninput="respostas['${id}'].responsavelAcao = this.value; salvarRascunho();" />
+              </div>
+            </div>
+          `;
+          card.appendChild(itemDiv);
+        });
+
+        const evDiv = document.createElement("div");
+        evDiv.className = "evidencias-box";
+        evDiv.innerHTML = `
+          <div class="evidencias-header">
+            <div class="evidencias-title">
+              Evidências Fotográficas do Tópico (<span id="fotoCount_${cIdx}">0</span>/4)
+            </div>
+            <input type="file" id="fotoInput_${cIdx}" accept="image/*" style="display:none" onchange="processarFotoTopico(this, ${cIdx})" />
+            <button type="button" id="btnFoto_${cIdx}" class="btn-add-foto" onclick="document.getElementById('fotoInput_${cIdx}').click()">
+              + Adicionar Foto (c/ Timestamp)
+            </button>
+          </div>
+          <div id="fotoGrid_${cIdx}" class="foto-grid"></div>
+        `;
+        card.appendChild(evDiv);
+        container.appendChild(card);
+      });
+
+      atualizarIndice();
+    }
+
+    function marcarStatus(id, status, skipSave = false) {
+      respostas[id].status = status;
+
+      ["C", "NC", "NA"].forEach((s) => {
+        document.getElementById(`${id}_${s}`).classList.remove("active-c", "active-nc", "active-na");
+      });
+
+      const ativo = document.getElementById(`${id}_${status}`);
+      if (status === "C") ativo.classList.add("active-c");
+      if (status === "NC") ativo.classList.add("active-nc");
+      if (status === "NA") ativo.classList.add("active-na");
+
+      document.getElementById(`${id}_ncBox`).classList.toggle("open", status === "NC");
+      atualizarIndice();
+      if (!skipSave) salvarRascunho();
+    }
+
+    function atualizarIndice() {
+      let c = 0, nc = 0, pend = 0;
+      Object.values(respostas).forEach((r) => {
+        if (r.status === "C") c++;
+        else if (r.status === "NC") nc++;
+        else if (r.status === null) pend++;
+      });
+
+      document.getElementById("countC").innerText = c;
+      document.getElementById("countNC").innerText = nc;
+      document.getElementById("countPend").innerText = pend;
+
+      const total = c + nc;
+      const pct = total === 0 ? 100 : Math.round((c / total) * 100);
+      document.getElementById("scoreText").innerText = pct + "%";
+    }
+
+    // ================= FOTOS COM TIMESTAMP =================
+    function processarFotoTopico(input, cIdx) {
+      const file = input.files[0];
+      if (!file) return;
+
+      if (fotosTopicos[cIdx].length >= MAX_FOTOS_TOPICO) {
+        alert("Limite de 4 fotos por tópico atingido.");
+        input.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxW = 920;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const w = Math.round(img.width * scale);
+          const h = Math.round(img.height * scale);
+
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const agora = new Date();
+          const dataStr = agora.toLocaleDateString("pt-BR");
+          const horaStr = agora.toLocaleTimeString("pt-BR");
+          const setor = document.getElementById("setor").value || "Setor não definido";
+          const linha = document.getElementById("equipamento").value;
+          const resp = document.getElementById("responsavel").value || "Alessandra Soares da Silva";
+
+          const barHeight = Math.max(54, Math.round(h * 0.11));
+          ctx.fillStyle = "rgba(0, 0, 0, 0.74)";
+          ctx.fillRect(0, h - barHeight, w, barHeight);
+          ctx.fillStyle = "#009944";
+          ctx.fillRect(0, h - barHeight, w, 3);
+
+          const fontSize = Math.max(12, Math.round(w * 0.022));
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+          ctx.fillText(`PORTALPLAST | F229 (Rev. 29/12/2026) | ${dataStr} ${horaStr}`, 10, h - barHeight + fontSize + 6);
+
+          ctx.font = `${Math.round(fontSize * 0.9)}px Arial, sans-serif`;
+          ctx.fillStyle = "#e2e8f0";
+          const localTexto = linha ? `${setor} - ${linha}` : setor;
+          ctx.fillText(`Tópico ${cIdx + 1} | ${localTexto} | Resp.: ${resp.slice(0, 42)}`, 10, h - 10);
+
+          fotosTopicos[cIdx].push({
+            src: canvas.toDataURL("image/jpeg", 0.76),
+            timestamp: `${dataStr} ${horaStr}`,
+            legenda: ""
+          });
+
+          renderizarFotosTopico(cIdx);
+          salvarRascunho();
+          input.value = "";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderizarFotosTopico(cIdx) {
+      const grid = document.getElementById(`fotoGrid_${cIdx}`);
+      const countEl = document.getElementById(`fotoCount_${cIdx}`);
+      const btn = document.getElementById(`btnFoto_${cIdx}`);
+
+      const lista = fotosTopicos[cIdx] || [];
+      countEl.innerText = lista.length;
+      btn.disabled = lista.length >= MAX_FOTOS_TOPICO;
+
+      grid.innerHTML = "";
+      lista.forEach((foto, fIdx) => {
+        const card = document.createElement("div");
+        card.className = "foto-card";
+        card.innerHTML = `
+          <button type="button" class="btn-rem-foto" onclick="removerFoto(${cIdx}, ${fIdx})" title="Remover">&times;</button>
+          <img src="${foto.src}" alt="Evidência ${fIdx + 1}" />
+          <input type="text" class="foto-caption-input" placeholder="Legenda da foto (opcional)..." value="${escapeHtml(foto.legenda || "")}" oninput="fotosTopicos[${cIdx}][${fIdx}].legenda = this.value; salvarRascunho();" />
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function removerFoto(cIdx, fIdx) {
+      fotosTopicos[cIdx].splice(fIdx, 1);
+      renderizarFotosTopico(cIdx);
+      salvarRascunho();
+    }
+
+    // ================= ASSINATURAS =================
+    function configurarAssinatura(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      let desenhando = false;
+
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      canvas.width = (canvas.offsetWidth || 320) * ratio;
+      canvas.height = (canvas.offsetHeight || 140) * ratio;
+      ctx.scale(ratio, ratio);
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#111";
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        desenhando = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!desenhando) return;
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (desenhando) {
+          desenhando = false;
+          salvarRascunho();
+        }
+      });
+    }
+
+    function limparAssinatura(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+      salvarRascunho();
+    }
+
+    function restaurarCanvasDeDataUrl(canvasId, dataUrl) {
+      if (!dataUrl) return;
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      const img = new Image();
+      img.onload = () => {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      };
+      img.src = dataUrl;
+    }
+
+    // ================= RASCUNHO AUTOMÁTICO =================
+    function coletarEstadoAtual() {
+      return {
+        protocolo: document.getElementById("protocoloText").innerText,
+        responsavel: document.getElementById("responsavel").value,
+        data: document.getElementById("dataInspecao").value,
+        hora: document.getElementById("horaInspecao").value,
+        semana: document.getElementById("semanaRef").value,
+        turno: document.getElementById("turno").value,
+        setor: document.getElementById("setor").value,
+        equipamento: document.getElementById("equipamento").value,
+        obsGerais: document.getElementById("obsGerais").value,
+        respostas: JSON.parse(JSON.stringify(respostas)),
+        fotosTopicos: JSON.parse(JSON.stringify(fotosTopicos)),
+        sigInspetorImg: document.getElementById("sigInspetor").toDataURL("image/png"),
+        sigLiderImg: document.getElementById("sigLider").toDataURL("image/png")
+      };
+    }
+
+    function salvarRascunho() {
+      clearTimeout(draftSaveTimeout);
+      const badge = document.getElementById("draftIndicator");
+      badge.innerText = "Salvando...";
+      draftSaveTimeout = setTimeout(async () => {
+        try {
+          const dados = coletarEstadoAtual();
+          await dbPut("kv", { key: "draft", value: dados });
+          badge.innerText = "Rascunho salvo";
+        } catch (e) {
+          badge.innerText = "Erro ao salvar";
+        }
+      }, 350);
+    }
+
+    async function carregarRascunho() {
+      const reg = await dbGet("kv", "draft");
+      if (!reg || !reg.value) return;
+      const d = reg.value;
+
+      if (d.protocolo) document.getElementById("protocoloText").innerText = d.protocolo;
+      if (d.responsavel) document.getElementById("responsavel").value = d.responsavel;
+      if (d.data) document.getElementById("dataInspecao").value = d.data;
+      if (d.hora) document.getElementById("horaInspecao").value = d.hora;
+      if (d.semana) document.getElementById("semanaRef").value = d.semana;
+      if (d.turno) document.getElementById("turno").value = d.turno;
+      if (d.setor) document.getElementById("setor").value = d.setor;
+      if (d.equipamento) document.getElementById("equipamento").value = d.equipamento;
+      if (d.obsGerais) document.getElementById("obsGerais").value = d.obsGerais;
+
+      if (d.respostas) {
+        Object.keys(d.respostas).forEach((id) => {
+          if (!respostas[id]) return;
+          const r = d.respostas[id];
+          respostas[id] = r;
+          if (r.status) marcarStatus(id, r.status, true);
+          const obsEl = document.getElementById(`${id}_obs`);
+          if (obsEl) obsEl.value = r.obs || "";
+          const critEl = document.getElementById(`${id}_crit`);
+          if (critEl) critEl.value = r.criticidade || "Média";
+          const prazoEl = document.getElementById(`${id}_prazo`);
+          if (prazoEl) prazoEl.value = r.prazo || "";
+          const respEl = document.getElementById(`${id}_respAcao`);
+          if (respEl) respEl.value = r.responsavelAcao || "";
+          const reincEl = document.getElementById(`${id}_reinc`);
+          if (reincEl) reincEl.checked = !!r.reincidente;
+        });
+      }
+
+      if (d.fotosTopicos) {
+        Object.keys(d.fotosTopicos).forEach((cIdx) => {
+          fotosTopicos[cIdx] = d.fotosTopicos[cIdx] || [];
+          renderizarFotosTopico(Number(cIdx));
+        });
+      }
+
+      restaurarCanvasDeDataUrl("sigInspetor", d.sigInspetorImg);
+      restaurarCanvasDeDataUrl("sigLider", d.sigLiderImg);
+      atualizarIndice();
+      document.getElementById("draftIndicator").innerText = "Rascunho recuperado";
+    }
+
+    async function resetarRascunho(semConfirm = false) {
+      if (!semConfirm && !confirm("Deseja limpar todo o rascunho atual para iniciar uma nova inspeção?")) return;
+      await dbDelete("kv", "draft");
+      document.getElementById("setor").value = "";
+      document.getElementById("equipamento").value = "";
+      document.getElementById("obsGerais").value = "";
+      document.getElementById("responsavel").value = "Técnica em Segurança do Trabalho - Alessandra Soares da Silva";
+      limparAssinatura("sigInspetor");
+      limparAssinatura("sigLider");
+      preencherCabecalhoNovo();
+      criarEstruturaChecklist();
+      document.getElementById("draftIndicator").innerText = "Novo formulário";
+      window.scrollTo(0, 0);
+    }
+
+    // ================= SALVAR INSPEÇÃO NA PLATAFORMA =================
+    async function salvarInspecao(gerarPdfDepois) {
+      const setor = document.getElementById("setor").value;
+      if (!setor) {
+        alert("Por favor, selecione o Setor Inspecionado antes de salvar na plataforma.");
+        document.getElementById("setor").focus();
+        return;
+      }
+
+      const listaResp = Object.values(respostas);
+      const pend = listaResp.filter((r) => r.status === null).length;
+      if (pend > 0) {
+        const prosseguir = confirm(`Existem ${pend} item(ns) ainda não avaliados (Pendente). Deseja salvar esta inspeção mesmo assim?`);
+        if (!prosseguir) return;
+      }
+
+      let c = 0, nc = 0, na = 0;
+      listaResp.forEach((r) => {
+        if (r.status === "C") c++;
+        else if (r.status === "NC") nc++;
+        else if (r.status === "NA") na++;
+      });
+      const totalAval = c + nc;
+      const score = totalAval === 0 ? 100 : Math.round((c / totalAval) * 100);
+
+      const estado = coletarEstadoAtual();
+      const registro = {
+        id: "INSP_" + Date.now(),
+        createdAt: new Date().toISOString(),
+        ...estado,
+        totalC: c,
+        totalNC: nc,
+        totalNA: na,
+        totalPend: pend,
+        score
+      };
+
+      await dbPut("inspections", registro);
+      await resetarRascunho(true);
+
+      if (gerarPdfDepois) {
+        imprimirInspecao(registro);
+      } else {
+        alert(`Inspeção ${registro.protocolo} salva com sucesso! O Dashboard já foi atualizado.`);
+        mudarAba("Dashboard");
+      }
+    }
+
+    // ================= DASHBOARD GERENCIAL =================
+    async function renderizarDashboard() {
+      const todas = await dbGetAll("inspections");
+      const filtroSetor = document.getElementById("dashFiltroSetor").value;
+      const filtroMes = document.getElementById("dashFiltroMes").value;
+
+      const filtradas = todas.filter((insp) => {
+        const matchSetor = filtroSetor === "TODOS" || insp.setor === filtroSetor;
+        const matchMes = !filtroMes || (insp.data && insp.data.startsWith(filtroMes));
+        return matchSetor && matchMes;
+      });
+
+      let totalInspecoes = filtradas.length;
+      let sumC = 0, sumNC = 0, sumNA = 0;
+      let ncAbertas = 0, ncResolvidas = 0;
+
+      const porSetor = {};
+      const porTopico = {};
+      categorias.forEach((cat, idx) => {
+        porTopico[idx] = { titulo: cat.titulo, c: 0, nc: 0 };
+      });
+
+      const listaNCs = [];
+
+      filtradas.forEach((insp) => {
+        sumC += insp.totalC || 0;
+        sumNC += insp.totalNC || 0;
+        sumNA += insp.totalNA || 0;
+
+        if (!porSetor[insp.setor]) {
+          porSetor[insp.setor] = { inspecoes: 0, c: 0, nc: 0 };
+        }
+        porSetor[insp.setor].inspecoes++;
+        porSetor[insp.setor].c += insp.totalC || 0;
+        porSetor[insp.setor].nc += insp.totalNC || 0;
+
+        Object.values(insp.respostas || {}).forEach((r) => {
+          if (r.topicoIdx !== undefined && porTopico[r.topicoIdx]) {
+            if (r.status === "C") porTopico[r.topicoIdx].c++;
+            if (r.status === "NC") porTopico[r.topicoIdx].nc++;
+          }
+          if (r.status === "NC") {
+            if (r.resolvida) ncResolvidas++;
+            else ncAbertas++;
+            listaNCs.push({
+              inspId: insp.id,
+              protocolo: insp.protocolo,
+              data: insp.data,
+              setor: insp.setor,
+              equipamento: insp.equipamento,
+              item: r
+            });
+          }
+        });
+      });
+
+      const totalAval = sumC + sumNC;
+      const pctGeral = totalAval === 0 ? 0 : Math.round((sumC / totalAval) * 100);
+
+      document.getElementById("kpiTotalInspecoes").innerText = totalInspecoes;
+      document.getElementById("kpiPctConformidade").innerText = totalInspecoes === 0 ? "0%" : `${pctGeral}%`;
+      document.getElementById("kpiTotalC").innerText = sumC;
+      document.getElementById("kpiTotalNC").innerText = sumNC;
+      document.getElementById("kpiSubNC").innerText = `${ncAbertas} abertas / ${ncResolvidas} resolvidas`;
+
+      // Gráfico Donut SVG
+      const donutEl = document.getElementById("donutContainer");
+      if (totalAval === 0) {
+        donutEl.innerHTML = `<div class="empty-state">Nenhuma inspeção lançada para os filtros selecionados.</div>`;
+      } else {
+        const circ = 2 * Math.PI * 50; // ~314.16
+        const pctC = sumC / totalAval;
+        const pctNC = sumNC / totalAval;
+        const dashC = pctC * circ;
+        const dashNC = pctNC * circ;
+
+        donutEl.innerHTML = `
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="50" fill="none" stroke="#e9ecef" stroke-width="20"></circle>
+            <circle cx="70" cy="70" r="50" fill="none" stroke="#009944" stroke-width="20"
+              stroke-dasharray="${dashC} ${circ}" transform="rotate(-90 70 70)"></circle>
+            <circle cx="70" cy="70" r="50" fill="none" stroke="#dc3545" stroke-width="20"
+              stroke-dasharray="${dashNC} ${circ}" stroke-dashoffset="-${dashC}" transform="rotate(-90 70 70)"></circle>
+            <text x="70" y="75" text-anchor="middle" font-size="20" font-weight="800" fill="#212529">${pctGeral}%</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="legend-item">
+              <span class="legend-dot" style="background:var(--verde);"></span>
+              <span>Conformes: <strong>${sumC}</strong> (${Math.round(pctC * 100)}%)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:var(--vermelho);"></span>
+              <span>Não Conformes: <strong>${sumNC}</strong> (${Math.round(pctNC * 100)}%)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:var(--cinza);"></span>
+              <span>N/A (Não se aplica): <strong>${sumNA}</strong></span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Desempenho por Setor
+      const setoresEl = document.getElementById("setoresChart");
+      const chavesSetor = Object.keys(porSetor);
+      if (chavesSetor.length === 0) {
+        setoresEl.innerHTML = `<div class="empty-state">Sem dados por setor ainda.</div>`;
+      } else {
+        setoresEl.innerHTML = chavesSetor.map((s) => {
+          const d = porSetor[s];
+          const tot = d.c + d.nc;
+          const pC = tot === 0 ? 100 : Math.round((d.c / tot) * 100);
+          const pNC = 100 - pC;
+          return `
+            <div class="bar-row">
+              <div class="bar-label-row">
+                <span>${escapeHtml(s)} (${d.inspecoes} insp.)</span>
+                <span>${pC}% Conforme | ${d.nc} NC</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill-green" style="width:${pC}%"></div>
+                <div class="bar-fill-red" style="width:${pNC}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Tópicos com mais NCs
+      const topicosEl = document.getElementById("topicosChart");
+      if (totalInspecoes === 0) {
+        topicosEl.innerHTML = `<div class="empty-state">Sem dados por tópico ainda.</div>`;
+      } else {
+        const maxNC = Math.max(1, ...Object.values(porTopico).map((t) => t.nc));
+        topicosEl.innerHTML = Object.values(porTopico).map((t) => {
+          const w = Math.round((t.nc / maxNC) * 100);
+          return `
+            <div class="bar-row">
+              <div class="bar-label-row">
+                <span style="font-size:12px;">${escapeHtml(t.titulo)}</span>
+                <span style="color:${t.nc > 0 ? 'var(--vermelho)' : 'var(--verde-escuro)'};">${t.nc} NC(s)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill-red" style="width:${w}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Lista de Controle de Não Conformidades
+      const ncListEl = document.getElementById("ncTrackerList");
+      if (listaNCs.length === 0) {
+        ncListEl.innerHTML = `<div class="empty-state">Nenhuma não conformidade registrada neste filtro.</div>`;
+      } else {
+        // Ordenar: abertas primeiro, depois mais recentes
+        listaNCs.sort((a, b) => Number(a.item.resolvida) - Number(b.item.resolvida));
+        ncListEl.innerHTML = listaNCs.map((entry) => {
+          const it = entry.item;
+          const statusTag = it.resolvida
+            ? `<span class="tag tag-green">RESOLVIDA</span>`
+            : `<span class="tag tag-red">ABERTA</span>`;
+          const critTag = `<span class="tag tag-yellow">${escapeHtml(it.criticidade || "Média")}</span>`;
+          const reincTag = it.reincidente ? `<span class="tag tag-red">REINCIDENTE</span>` : "";
+
+          return `
+            <div class="nc-list-item ${it.resolvida ? "resolvida" : ""}">
+              <div style="margin-bottom:4px;">
+                ${statusTag} ${critTag} ${reincTag}
+                <span class="tag tag-gray">${escapeHtml(entry.setor)}</span>
+                <span style="font-size:11px; color:#666;">${formatarDataBR(entry.data)}</span>
+              </div>
+              <div style="font-weight:700; font-size:13px; margin-bottom:4px;">${escapeHtml(it.pergunta)}</div>
+              ${it.obs ? `<div style="font-size:12px; color:#333; margin-bottom:4px;"><strong>Obs:</strong> ${escapeHtml(it.obs)}</div>` : ""}
+              <div style="font-size:11px; color:#555;">
+                Resp.: <strong>${escapeHtml(it.responsavelAcao || "-")}</strong> | Prazo: <strong>${it.prazo ? formatarDataBR(it.prazo) : "-"}</strong> | Prot.: ${escapeHtml(entry.protocolo)}
+              </div>
+              <div style="margin-top:8px;">
+                <button type="button" class="btn-sm ${it.resolvida ? "btn-sm-outline" : "btn-sm-green"}" onclick="alternarStatusNC('${entry.inspId}', '${it.id}')">
+                  ${it.resolvida ? "Reabrir Pendência" : "Marcar como Resolvida"}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    async function alternarStatusNC(inspId, itemId) {
+      const insp = await dbGet("inspections", inspId);
+      if (!insp || !insp.respostas || !insp.respostas[itemId]) return;
+      insp.respostas[itemId].resolvida = !insp.respostas[itemId].resolvida;
+      await dbPut("inspections", insp);
+      renderizarDashboard();
+    }
+
+    // ================= HISTÓRICO & BACKUP =================
+    async function renderizarHistorico() {
+      const todas = await dbGetAll("inspections");
+      todas.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+
+      const termo = (document.getElementById("histBusca").value || "").toLowerCase();
+      const filtradas = todas.filter((i) => {
+        const texto = `${i.protocolo} ${i.setor} ${i.equipamento} ${i.data} ${i.semana}`.toLowerCase();
+        return texto.includes(termo);
+      });
+
+      document.getElementById("histCount").innerText = filtradas.length;
+      const listEl = document.getElementById("historicoList");
+
+      if (filtradas.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Nenhuma inspeção encontrada.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtradas.map((insp) => {
+        const totalFotos = Object.values(insp.fotosTopicos || {}).reduce((acc, arr) => acc + (arr ? arr.length : 0), 0);
+        return `
+          <div class="hist-card">
+            <div class="hist-header">
+              <div>
+                <div style="font-weight:800; font-size:14px; color:var(--verde-escuro);">
+                  ${escapeHtml(insp.setor)}${insp.equipamento ? " — " + escapeHtml(insp.equipamento) : ""}
+                </div>
+                <div style="font-size:12px; color:#555;">
+                  Protocolo: <strong>${escapeHtml(insp.protocolo)}</strong> | ${formatarDataBR(insp.data)} às ${escapeHtml(insp.hora || "")}
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <span class="tag ${insp.score >= 80 ? "tag-green" : "tag-red"}" style="font-size:13px;">${insp.score}%</span>
+              </div>
+            </div>
+            <div style="font-size:12px; color:#444;">
+              Conformes: <strong>${insp.totalC}</strong> | Não Conformes: <strong style="color:var(--vermelho);">${insp.totalNC}</strong> | Fotos: <strong>${totalFotos}</strong>
+            </div>
+            <div class="hist-actions">
+              <button type="button" class="btn-sm btn-sm-green" onclick="reimprimirPorId('${insp.id}')">Gerar PDF Oficial</button>
+              <button type="button" class="btn-sm btn-sm-red" onclick="excluirInspecao('${insp.id}')">Excluir</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function reimprimirPorId(id) {
+      const insp = await dbGet("inspections", id);
+      if (!insp) return;
+      imprimirInspecao(insp);
+    }
+
+    async function excluirInspecao(id) {
+      if (!confirm("Tem certeza que deseja excluir esta inspeção do histórico e do dashboard?")) return;
+      await dbDelete("inspections", id);
+      renderizarHistorico();
+    }
+
+    async function exportarBackup() {
+      const todas = await dbGetAll("inspections");
+      const payload = {
+        sistema: "Portalplast SST F229",
+        exportadoEm: new Date().toISOString(),
+        logo: logoBase64,
+        inspections: todas
+      };
+      const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `backup-portalplast-f229-${new Date().toISOString().split("T")[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importarBackup(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data.inspections || !Array.isArray(data.inspections)) {
+            alert("Arquivo de backup inválido.");
+            return;
+          }
+          for (const insp of data.inspections) {
+            await dbPut("inspections", insp);
+          }
+          if (data.logo) {
+            logoBase64 = data.logo;
+            aplicarLogoUI(logoBase64);
+            await dbPut("kv", { key: "logo", value: logoBase64 });
+          }
+          alert(`${data.inspections.length} inspeção(ões) importada(s) com sucesso!`);
+          renderizarHistorico();
+        } catch (err) {
+          alert("Erro ao ler o arquivo de backup.");
+        }
+        input.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    // ================= GERADOR DE PDF OFICIAL (#printSheet) =================
+    function imprimirInspecao(insp) {
+      const sheet = document.getElementById("printSheet");
+
+      let topicosHtml = "";
+      categorias.forEach((cat, cIdx) => {
+        const itensDoTopico = Object.values(insp.respostas || {}).filter((r) => r.topicoIdx === cIdx);
+
+        let linhasHtml = itensDoTopico.map((r) => {
+          let statusLabel = "PENDENTE";
+          let statusClass = "p-status-pend";
+          if (r.status === "C") { statusLabel = "CONFORME"; statusClass = "p-status-c"; }
+          else if (r.status === "NC") { statusLabel = "NÃO CONFORME"; statusClass = "p-status-nc"; }
+          else if (r.status === "NA") { statusLabel = "N/A"; statusClass = "p-status-na"; }
+
+          let detalheNC = "";
+          if (r.status === "NC") {
+            detalheNC = `
+              <div style="margin-top:4px; padding:4px 6px; background:#fff5f5; border-left:3px solid #dc3545; font-size:10px;">
+                <strong>Desvio/Ação:</strong> ${escapeHtml(r.obs || "Não informado")} |
+                <strong>Criticidade:</strong> ${escapeHtml(r.criticidade || "Média")} |
+                <strong>Resp.:</strong> ${escapeHtml(r.responsavelAcao || "-")} |
+                <strong>Prazo:</strong> ${r.prazo ? formatarDataBR(r.prazo) : "-"}
+                ${r.reincidente ? " | <strong style='color:#dc3545;'>REINCIDENTE</strong>" : ""}
+                ${r.resolvida ? " | <strong style='color:#007a36;'>[RESOLVIDA]</strong>" : ""}
+              </div>
+            `;
+          }
+
+          return `
+            <tr>
+              <td style="width:78%; text-align:left;">
+                ${escapeHtml(r.pergunta)}
+                ${detalheNC}
+              </td>
+              <td style="width:22%;" class="${statusClass}">${statusLabel}</td>
+            </tr>
+          `;
+        }).join("");
+
+        const fotos = (insp.fotosTopicos && insp.fotosTopicos[cIdx]) || [];
+        let fotosHtml = "";
+        if (fotos.length > 0) {
+          fotosHtml = `
+            <div style="font-weight:700; font-size:11px; margin-top:4px;">Evidências Fotográficas — ${escapeHtml(cat.titulo)}:</div>
+            <div class="p-photo-grid">
+              ${fotos.map((f, idx) => `
+                <div class="p-photo-item">
+                  <img src="${f.src}" />
+                  <div style="font-size:10px; margin-top:3px;">
+                    <strong>Foto ${idx + 1}</strong> (${escapeHtml(f.timestamp)})
+                    ${f.legenda ? `— ${escapeHtml(f.legenda)}` : ""}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }
+
+        topicosHtml += `
+          <div class="p-topic-block">
+            <div class="p-topic-title">${escapeHtml(cat.titulo)}</div>
+            <table class="p-check-table">
+              <tbody>${linhasHtml}</tbody>
+            </table>
+            ${fotosHtml}
+          </div>
+        `;
+      });
+
+      const logoHtml = logoBase64
+        ? `<img src="${logoBase64}" style="max-height:55px; max-width:220px; object-fit:contain;" />`
+        : `<strong>PORTALPLAST</strong>`;
+
+      sheet.innerHTML = `
+        <table class="p-header-table">
+          <tr>
+            <td rowspan="2" style="width:32%;">${logoHtml}<div style="font-size:9px; margin-top:2px;">IND. E COM. DE LAMINADOS PLÁSTICOS LTDA.</div></td>
+            <td colspan="3" style="background:#007a36; color:#fff; font-weight:800; font-size:14px;">CHECKLIST SEMANAL DE SEGURANÇA</td>
+          </tr>
+          <tr>
+            <td><strong>CÓDIGO:</strong> F229</td>
+            <td><strong>REVISÃO:</strong> 29/12/2026</td>
+            <td><strong>PROTOCOLO:</strong> ${escapeHtml(insp.protocolo)}</td>
+          </tr>
+        </table>
+
+        <table class="p-meta-table">
+          <tr>
+            <td colspan="2"><strong>Responsável pela Inspeção:</strong> ${escapeHtml(insp.responsavel)}</td>
+            <td><strong>Conformidade:</strong> <strong style="font-size:12px;">${insp.score}%</strong> (${insp.totalC} C / ${insp.totalNC} NC / ${insp.totalNA} N/A)</td>
+          </tr>
+          <tr>
+            <td><strong>Data/Hora:</strong> ${formatarDataBR(insp.data)} às ${escapeHtml(insp.hora || "")}</td>
+            <td><strong>Semana Ref.:</strong> ${escapeHtml(insp.semana || "-")}</td>
+            <td><strong>Turno:</strong> ${escapeHtml(insp.turno || "-")}</td>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>Setor:</strong> ${escapeHtml(insp.setor)}</td>
+            <td><strong>Máquina/Local:</strong> ${escapeHtml(insp.equipamento || "-")}</td>
+          </tr>
+        </table>
+
+        ${topicosHtml}
+
+        <div style="border:1px solid #999; padding:8px; margin-top:8px; page-break-inside:avoid;">
+          <strong>Parecer Técnico / Observações Gerais:</strong>
+          <div style="margin-top:4px; min-height:24px;">${escapeHtml(insp.obsGerais || "Sem observações adicionais.")}</div>
+        </div>
+
+        <div class="p-sig-grid">
+          <div class="p-sig-box">
+            ${insp.sigInspetorImg ? `<img src="${insp.sigInspetorImg}" />` : "<div style='height:85px;'></div>"}
+            <div style="border-top:1px solid #333; margin-top:4px; padding-top:4px; font-size:10px;">
+              <strong>${escapeHtml(insp.responsavel)}</strong><br/>Responsável pela Inspeção
+            </div>
+          </div>
+          <div class="p-sig-box">
+            ${insp.sigLiderImg ? `<img src="${insp.sigLiderImg}" />` : "<div style='height:85px;'></div>"}
+            <div style="border-top:1px solid #333; margin-top:4px; padding-top:4px; font-size:10px;">
+              <strong>Líder / Supervisor do Setor</strong><br/>Ciente da Inspeção
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center; font-size:9px; color:#555; margin-top:12px;">
+          Evidência física gerada pela Plataforma Portalplast SST — Código F229 | Revisão 29/12/2026
+        </div>
+      `;
+
+      setTimeout(() => window.print(), 250);
+    }
+
+    // ================= UTILITÁRIOS =================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatarDataBR(iso) {
+      if (!iso || !iso.includes("-")) return iso || "-";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    // ================= BOOT DA PLATAFORMA =================
+    (async function init() {
+      await abrirDB();
+
+      const logoReg = await dbGet("kv", "logo");
+      if (logoReg && logoReg.value) {
+        logoBase64 = logoReg.value;
+        aplicarLogoUI(logoBase64);
+      }
+
+      preencherCabecalhoNovo();
+      criarEstruturaChecklist();
+      configurarAssinatura("sigInspetor");
+      configurarAssinatura("sigLider");
+
+      await carregarRascunho();
+    })();
+  </script>
+</body>
+</html>
