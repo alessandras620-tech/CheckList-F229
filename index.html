@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Plataforma SST F229 - Portalplast</title>
+  <title>Checklist Semanal de Segurança F229 - Portalplast</title>
   <style>
     :root {
       --verde: #009944;
@@ -15,7 +15,6 @@
       --fundo: #eef2f5;
       --vermelho: #dc3545;
       --vermelho-claro: #fdecea;
-      --amarelo: #f59e0b;
       --amarelo-claro: #fff8e6;
       --azul: #0d6efd;
       --texto: #212529;
@@ -30,10 +29,10 @@
       margin: 0;
       background-color: var(--fundo);
       color: var(--texto);
-      padding-bottom: 80px;
+      padding-bottom: 82px;
     }
 
-    /* TOPBAR DA PLATAFORMA */
+    /* TOPBAR */
     .app-topbar {
       background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
       color: #fff;
@@ -55,18 +54,18 @@
 
     .app-topbar-sub {
       font-size: 11px;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
-    .draft-badge {
+    .topbar-code {
       font-size: 11px;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 4px 8px;
-      border-radius: 12px;
-      font-weight: 600;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: 700;
     }
 
-    /* BARRA DE NAVEGAÇÃO INFERIOR (ESTILO APP MOBILE) */
+    /* MENU INFERIOR */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -166,7 +165,7 @@
     .logo-placeholder {
       color: var(--cinza);
       font-size: 12px;
-      padding: 8px 12px;
+      padding: 8px 16px;
       border: 1px dashed #ccc;
       border-radius: 6px;
       margin-bottom: 8px;
@@ -186,7 +185,7 @@
       background: var(--verde-escuro);
       color: #fff;
       text-align: center;
-      padding: 9px 8px;
+      padding: 10px 8px;
       font-weight: 800;
       font-size: 15px;
     }
@@ -232,7 +231,6 @@
     input[type="text"],
     input[type="date"],
     input[type="time"],
-    input[type="week"],
     input[type="month"],
     select,
     textarea {
@@ -255,8 +253,14 @@
       gap: 10px;
     }
 
-    @media (max-width: 520px) {
-      .grid-2 {
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2, .grid-3 {
         grid-template-columns: 1fr;
       }
     }
@@ -279,7 +283,7 @@
       color: var(--verde-escuro);
     }
 
-    /* CHECKLIST ITEMS */
+    /* ITENS DO CHECKLIST */
     .check-item {
       border: 1px solid #dee2e6;
       border-radius: 10px;
@@ -358,7 +362,7 @@
       height: 18px;
     }
 
-    /* EVIDÊNCIAS FOTOGRÁFICAS (4 POR TÓPICO) */
+    /* EVIDÊNCIAS FOTOGRÁFICAS (4 POR SEÇÃO) */
     .evidencias-box {
       margin-top: 14px;
       padding: 12px;
@@ -472,7 +476,7 @@
       cursor: pointer;
     }
 
-    /* BOTÕES AÇÃO FORMULÁRIO */
+    /* BOTÕES FINAIS */
     .actions {
       display: flex;
       flex-direction: column;
@@ -512,7 +516,7 @@
       cursor: pointer;
     }
 
-    /* ================= DASHBOARD STYLES ================= */
+    /* DASHBOARD */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -534,13 +538,8 @@
       border-left: 4px solid var(--verde);
     }
 
-    .kpi-card.kpi-red {
-      border-left-color: var(--vermelho);
-    }
-
-    .kpi-card.kpi-blue {
-      border-left-color: var(--azul);
-    }
+    .kpi-card.kpi-red { border-left-color: var(--vermelho); }
+    .kpi-card.kpi-blue { border-left-color: var(--azul); }
 
     .kpi-label {
       font-size: 11px;
@@ -591,9 +590,7 @@
       display: inline-block;
     }
 
-    .bar-row {
-      margin-bottom: 10px;
-    }
+    .bar-row { margin-bottom: 10px; }
 
     .bar-label-row {
       display: flex;
@@ -612,17 +609,9 @@
       display: flex;
     }
 
-    .bar-fill-green {
-      background: var(--verde);
-      height: 100%;
-    }
+    .bar-fill-green { background: var(--verde); height: 100%; }
+    .bar-fill-red { background: var(--vermelho); height: 100%; }
 
-    .bar-fill-red {
-      background: var(--vermelho);
-      height: 100%;
-    }
-
-    /* LISTA DE NCs E HISTÓRICO */
     .nc-list-item {
       border: 1px solid #dee2e6;
       border-left: 4px solid var(--vermelho);
@@ -635,7 +624,7 @@
     .nc-list-item.resolvida {
       border-left-color: var(--verde);
       background: #f9fdfb;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     .tag {
@@ -661,22 +650,9 @@
       border: 1px solid transparent;
     }
 
-    .btn-sm-green {
-      background: var(--verde);
-      color: #fff;
-    }
-
-    .btn-sm-outline {
-      background: #fff;
-      border-color: var(--cinza-borda);
-      color: #343a40;
-    }
-
-    .btn-sm-red {
-      background: #fff;
-      border-color: var(--vermelho);
-      color: var(--vermelho);
-    }
+    .btn-sm-green { background: var(--verde); color: #fff; }
+    .btn-sm-outline { background: #fff; border-color: var(--cinza-borda); color: #343a40; }
+    .btn-sm-red { background: #fff; border-color: var(--vermelho); color: var(--vermelho); }
 
     .hist-card {
       border: 1px solid #dee2e6;
@@ -708,7 +684,7 @@
       font-size: 14px;
     }
 
-    /* ================= ÁREA DE IMPRESSÃO / PDF ================= */
+    /* IMPRESSÃO / PDF OFICIAL */
     #printSheet {
       display: none;
     }
@@ -753,11 +729,11 @@
         padding: 5px 8px;
         text-align: left;
       }
-      .p-topic-block {
+      .p-section-block {
         margin-bottom: 14px;
         page-break-inside: auto;
       }
-      .p-topic-title {
+      .p-section-title {
         background: #007a36;
         color: #fff;
         font-weight: 800;
@@ -821,14 +797,14 @@
 </head>
 <body>
 
-  <!-- INTERFACE INTERATIVA DA PLATAFORMA -->
+  <!-- INTERFACE DA PLATAFORMA -->
   <div id="appShell">
     <header class="app-topbar">
       <div>
-        <div class="app-topbar-title">PORTALPLAST SST — F229</div>
-        <div class="app-topbar-sub">Plataforma de Inspeção Semanal de Segurança</div>
+        <div class="app-topbar-title">PORTALPLAST — SEGURANÇA DO TRABALHO</div>
+        <div class="app-topbar-sub">Inspeção Semanal de Segurança e Higiene Ocupacional</div>
       </div>
-      <div id="draftIndicator" class="draft-badge">Rascunho automático</div>
+      <div class="topbar-code">F229</div>
     </header>
 
     <div class="container">
@@ -839,7 +815,7 @@
             <div class="doc-header-top logo-box">
               <img id="logoPreview" alt="Logo Portalplast" />
               <div id="logoPlaceholder" class="logo-placeholder">
-                Espaço reservado para o logotipo da <strong>Portalplast</strong>
+                Logotipo <strong>Portalplast</strong>
               </div>
               <input type="file" id="logoInput" accept="image/*" style="display:none" />
               <button type="button" class="btn-logo" onclick="document.getElementById('logoInput').click()">
@@ -882,28 +858,21 @@
 
           <div class="form-group">
             <label for="responsavel">Responsável pela Inspeção</label>
-            <input type="text" id="responsavel" value="Técnica em Segurança do Trabalho - Alessandra Soares da Silva" oninput="salvarRascunho()" />
+            <input type="text" id="responsavel" value="Técnica em Segurança do Trabalho - Alessandra Soares da Silva" oninput="salvarProgresso()" />
           </div>
 
-          <div class="grid-2">
+          <div class="grid-3">
             <div class="form-group">
               <label for="dataInspecao">Data da Inspeção</label>
-              <input type="date" id="dataInspecao" onchange="salvarRascunho()" />
+              <input type="date" id="dataInspecao" onchange="salvarProgresso()" />
             </div>
             <div class="form-group">
-              <label for="horaInspecao">Hora</label>
-              <input type="time" id="horaInspecao" onchange="salvarRascunho()" />
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="form-group">
-              <label for="semanaRef">Semana de Referência</label>
-              <input type="week" id="semanaRef" onchange="salvarRascunho()" />
+              <label for="horaInspecao">Horário</label>
+              <input type="time" id="horaInspecao" onchange="salvarProgresso()" />
             </div>
             <div class="form-group">
               <label for="turno">Turno</label>
-              <select id="turno" onchange="salvarRascunho()">
+              <select id="turno" onchange="salvarProgresso()">
                 <option>1º Turno (Manhã)</option>
                 <option>2º Turno (Tarde)</option>
                 <option>3º Turno (Noite)</option>
@@ -915,7 +884,7 @@
           <div class="grid-2">
             <div class="form-group">
               <label for="setor">Setor Inspecionado *</label>
-              <select id="setor" onchange="salvarRascunho()">
+              <select id="setor" onchange="salvarProgresso()">
                 <option value="">Selecione o setor...</option>
                 <option>Extrusão</option>
                 <option>Laminação</option>
@@ -923,26 +892,27 @@
                 <option>Impressão / Flexografia</option>
                 <option>Expedição / Almoxarifado</option>
                 <option>Manutenção</option>
-                <option>Recuperação / Aglutinação</option>
+                <option>Banheiros e Vestiários</option>
+                <option>Refeitório / Área Comum</option>
                 <option>Área Externa / Pátio</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="equipamento">Máquina / Linha / Local</label>
-              <input type="text" id="equipamento" placeholder="Ex: Extrusora 02 / Corredor B" oninput="salvarRascunho()" />
+              <label for="equipamento">Local / Linha / Máquina</label>
+              <input type="text" id="equipamento" placeholder="Ex: Extrusora 02 / Vestiário Masculino" oninput="salvarProgresso()" />
             </div>
           </div>
         </div>
 
-        <!-- TÓPICOS GERADOS VIA JS -->
+        <!-- PERGUNTAS GERADAS VIA JS -->
         <div id="checklistContainer"></div>
 
         <!-- CONCLUSÃO E ASSINATURAS -->
         <div class="card">
-          <h2>Conclusão e Assinaturas</h2>
+          <h2>Observações Gerais e Assinaturas</h2>
           <div class="form-group">
-            <label for="obsGerais">Parecer Técnico / Observações Gerais</label>
-            <textarea id="obsGerais" placeholder="Registre boas práticas, recomendações ou paralisações..." oninput="salvarRascunho()"></textarea>
+            <label for="obsGerais">Observações / Recomendações</label>
+            <textarea id="obsGerais" placeholder="Anote observações complementares sobre o setor..." oninput="salvarProgresso()"></textarea>
           </div>
 
           <div class="grid-2">
@@ -953,7 +923,7 @@
             </div>
 
             <div class="form-group">
-              <label>Assinatura — Líder / Supervisor do Setor</label>
+              <label>Assinatura — Responsável do Setor</label>
               <canvas id="sigLider" class="sig-pad"></canvas>
               <button type="button" class="btn-clear-sig" onclick="limparAssinatura('sigLider')">Limpar Assinatura</button>
             </div>
@@ -962,18 +932,18 @@
 
         <div class="actions">
           <button type="button" class="btn-primary" onclick="salvarInspecao(true)">
-            Salvar na Plataforma e Gerar PDF
+            Salvar Inspeção e Gerar PDF
           </button>
           <button type="button" class="btn-secondary" onclick="salvarInspecao(false)">
-            Salvar Inspeção no Dashboard (Sem PDF agora)
+            Salvar Inspeção no Dashboard
           </button>
-          <button type="button" class="btn-reset" onclick="resetarRascunho()">
-            Limpar Rascunho Atual
+          <button type="button" class="btn-reset" onclick="limparFormulario()">
+            Limpar Formulário
           </button>
         </div>
       </section>
 
-      <!-- ================= ABA 2: DASHBOARD GERENCIAL ================= -->
+      <!-- ================= ABA 2: DASHBOARD ================= -->
       <section id="viewDashboard" class="view-section">
         <div class="card" style="padding:12px 16px;">
           <div class="grid-2" style="align-items:end;">
@@ -987,7 +957,8 @@
                 <option>Impressão / Flexografia</option>
                 <option>Expedição / Almoxarifado</option>
                 <option>Manutenção</option>
-                <option>Recuperação / Aglutinação</option>
+                <option>Banheiros e Vestiários</option>
+                <option>Refeitório / Área Comum</option>
                 <option>Área Externa / Pátio</option>
               </select>
             </div>
@@ -998,12 +969,11 @@
           </div>
         </div>
 
-        <!-- KPIs PRINCIPAIS -->
         <div class="kpi-grid">
           <div class="kpi-card kpi-blue">
             <div class="kpi-label">Inspeções Realizadas</div>
             <div id="kpiTotalInspecoes" class="kpi-value">0</div>
-            <div class="kpi-sub">Registros F229</div>
+            <div class="kpi-sub">Total registrado</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Conformidade Geral</div>
@@ -1013,7 +983,7 @@
           <div class="kpi-card">
             <div class="kpi-label">Itens Conformes</div>
             <div id="kpiTotalC" class="kpi-value" style="color:var(--verde-escuro);">0</div>
-            <div class="kpi-sub">Total em conformidade</div>
+            <div class="kpi-sub">Em conformidade</div>
           </div>
           <div class="kpi-card kpi-red">
             <div class="kpi-label">Não Conformidades</div>
@@ -1022,27 +992,23 @@
           </div>
         </div>
 
-        <!-- GRÁFICO ROSCA: CONFORMIDADE VS NÃO CONFORMIDADE -->
         <div class="card">
-          <h2>Visão Geral: Conformidade vs. Não Conformidade</h2>
+          <h2>Conformidade vs. Não Conformidade</h2>
           <div id="donutContainer" class="donut-wrap"></div>
         </div>
 
-        <!-- DESEMPENHO POR SETOR -->
         <div class="card">
           <h2>Inspeções e Conformidade por Setor</h2>
           <div id="setoresChart"></div>
         </div>
 
-        <!-- TÓPICOS MAIS CRÍTICOS -->
         <div class="card">
-          <h2>Não Conformidades por Tópico</h2>
-          <div id="topicosChart"></div>
+          <h2>Não Conformidades por Área Avaliada</h2>
+          <div id="areasChart"></div>
         </div>
 
-        <!-- PAINEL DE TRATATIVA DE NÃO CONFORMIDADES -->
         <div class="card">
-          <h2>Controle de Não Conformidades Lançadas</h2>
+          <h2>Controle de Não Conformidades</h2>
           <div id="ncTrackerList"></div>
         </div>
       </section>
@@ -1050,9 +1016,9 @@
       <!-- ================= ABA 3: HISTÓRICO & BACKUP ================= -->
       <section id="viewHistorico" class="view-section">
         <div class="card">
-          <h2>Backup e Segurança dos Dados</h2>
+          <h2>Backup dos Dados</h2>
           <p style="font-size:13px; color:#555; margin-top:0;">
-            Todas as inspeções e fotos ficam armazenadas neste aparelho. Exporte um backup semanalmente para guardar no Google Drive ou computador.
+            As inspeções e fotos ficam salvas neste aparelho. Exporte uma cópia regularmente para guardar no computador ou nuvem.
           </p>
           <div class="grid-2">
             <button type="button" class="btn-primary" style="padding:10px; font-size:13px;" onclick="exportarBackup()">
@@ -1066,9 +1032,9 @@
         </div>
 
         <div class="card">
-          <h2>Histórico de Inspeções F229 (<span id="histCount">0</span>)</h2>
+          <h2>Inspeções Realizadas (<span id="histCount">0</span>)</h2>
           <div class="form-group">
-            <input type="text" id="histBusca" placeholder="Buscar por setor, protocolo, máquina ou data..." oninput="renderizarHistorico()" />
+            <input type="text" id="histBusca" placeholder="Buscar por setor, protocolo, local ou data..." oninput="renderizarHistorico()" />
           </div>
           <div id="historicoList"></div>
         </div>
@@ -1092,65 +1058,62 @@
     </nav>
   </div>
 
-  <!-- FOLHA OFICIAL DE IMPRESSÃO / PDF (VISÍVEL APENAS NA IMPRESSÃO) -->
+  <!-- FOLHA OFICIAL PARA PDF -->
   <div id="printSheet"></div>
 
   <script>
-    const DB_NAME = "PortalplastSST_DB";
+    const DB_NAME = "PortalplastSST_DB_v2";
     const DB_VERSION = 1;
-    const MAX_FOTOS_TOPICO = 4;
+    const MAX_FOTOS_SECAO = 4;
 
-    const categorias = [
+    const secoesChecklist = [
       {
-        titulo: "TÓPICO 1 — EPIs e Proteção Pessoal",
+        titulo: "EPIs e Uniformes",
         itens: [
-          "Colaboradores utilizando protetor auricular nas áreas ruidosas?",
-          "Uso obrigatório de óculos de segurança e calçado com biqueira?",
-          "Uso de luvas anticorte ao manusear lâminas, estiletes ou bordas de bobinas?",
-          "Estiletes utilizados possuem trava/lâmina retrátil de segurança?",
-          "Uso de respirador adequado em áreas com tintas, colas ou solventes (se aplicável)?"
+          "Todos os colaboradores estão utilizando os EPIs obrigatórios do setor (protetor auricular, óculos e calçado de segurança)?",
+          "Os colaboradores estão com o uniforme completo, limpo e em boas condições de uso (sem rasgos ou peças soltas)?",
+          "As luvas, óculos e protetores auriculares estão limpos, conservados e guardados corretamente?",
+          "Ferramentas de corte (como estiletes) estão sendo utilizadas com segurança e proteção adequada?"
         ]
       },
       {
-        titulo: "TÓPICO 2 — Máquinas e Equipamentos (NR-12)",
+        titulo: "Higiene Ocupacional, Banheiros e Vestiários",
         itens: [
-          "Cilindros, rolos tracionadores, engrenagens e polias possuem proteção fixa ou intertravada?",
-          "Botões de parada de emergência estão visíveis, desobstruídos e testados?",
-          "Aterramento contra eletricidade estática das extrusoras/laminadoras está íntegro?",
-          "Zonas quentes (cabeçotes, resistências) possuem isolamento/sinalização de risco térmico?",
-          "Cabos elétricos e painéis estão fechados, trancados e sem fios expostos?"
+          "Os banheiros e vestiários estão limpos, higienizados e sem mau cheiro?",
+          "Há disponibilidade de sabão/sabonete líquido, papel toalha e papel higiênico nos banheiros?",
+          "Vasos sanitários, mictórios, torneiras e chuveiros estão funcionando corretamente e sem vazamentos?",
+          "Bebedouros e áreas de café/refeição estão limpos, higienizados e abastecidos com água potável e copos?"
         ]
       },
       {
-        titulo: "TÓPICO 3 — Movimentação de Bobinas e Cargas",
+        titulo: "Máquinas, Equipamentos e Instalações Elétricas",
         itens: [
-          "Talhas, pontes rolantes e cintas de içamento de bobinas sem avarias ou desgaste?",
-          "Empilhamento de paletes e bobinas está estável, sem risco de tombamento?",
-          "Empilhadeiras e transpaleteiras com buzina, giroflex, cinto e operador habilitado?"
+          "As máquinas estão com as proteções das partes móveis fechadas e em bom estado?",
+          "Os botões de parada de emergência estão visíveis, desobstruídos e funcionando?",
+          "Quadros elétricos, tomadas e cabos estão fechados, organizados e sem fios expostos ou improvisos?"
         ]
       },
       {
-        titulo: "TÓPICO 4 — Combate a Incêndio e Produtos Químicos",
+        titulo: "Movimentação de Cargas e Armazenagem",
         itens: [
-          "Extintores de incêndio e hidrantes desobstruídos, sinalizados e dentro da validade?",
-          "Produtos químicos (solventes, adesivos, tintas) em local ventilado e com bacia de contenção?",
-          "FISPQ/FDS dos produtos químicos disponíveis e legíveis no setor?"
+          "Empilhadeiras e transpaleteiras estão em boas condições (buzina, sinalizador e freios funcionando)?",
+          "Bobinas, paletes e materiais estão empilhados de forma firme e segura, sem risco de queda?",
+          "Carrinhos, talhas e cintas de movimentação estão em boas condições de uso?"
         ]
       },
       {
-        titulo: "TÓPICO 5 — Organização (5S), Piso e Rotas de Fuga",
+        titulo: "Combate a Incêndio e Rotas de Fuga",
         itens: [
-          "Piso seco e livre de grânulos plásticos (resina), óleo ou aparas escorregadias?",
-          "Corredores de circulação e saídas de emergência totalmente livres e sinalizadas?",
-          "Iluminação e ventilação/exaustão do setor estão adequadas?"
+          "Extintores de incêndio e hidrantes estão desobstruídos, sinalizados e dentro da validade?",
+          "Corredores de passagem e saídas de emergência estão totalmente livres, sem materiais bloqueando o caminho?"
         ]
       },
       {
-        titulo: "TÓPICO 6 — Ergonomia (NR-17), LOTO e Utilidades",
+        titulo: "Organização, Limpeza (5S) e Ambiente de Trabalho",
         itens: [
-          "Movimentação manual de bobinas/tubetes respeita limites ergonômicos ou usa auxílio mecânico?",
-          "Máquinas em manutenção/setup possuem bloqueio e etiquetagem (LOTO)?",
-          "Área de compressores (NR-13) e cilindros de gás (GLP) sinalizada e sem vazamentos?"
+          "O piso está limpo, seco e livre de plásticos, óleo ou objetos que possam causar escorregões e tropeços?",
+          "A iluminação e a ventilação do setor estão boas e adequadas para o trabalho?",
+          "As lixeiras e coletores de resíduos estão organizados, identificados e sem transbordamento?"
         ]
       }
     ];
@@ -1158,10 +1121,10 @@
     let db = null;
     let logoBase64 = "";
     let respostas = {};
-    let fotosTopicos = {};
-    let draftSaveTimeout = null;
+    let fotosSecoes = {};
+    let saveTimeout = null;
 
-    // ================= BANCO DE DADOS INDEXEDDB =================
+    // ================= BANCO DE DADOS =================
     function abrirDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -1218,7 +1181,7 @@
       });
     }
 
-    // ================= NAVEGAÇÃO ENTRE ABAS =================
+    // ================= NAVEGAÇÃO =================
     function mudarAba(aba) {
       document.querySelectorAll(".view-section").forEach((el) => el.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach((el) => el.classList.remove("active"));
@@ -1257,18 +1220,11 @@
       }
     }
 
-    // ================= INICIALIZAÇÃO FORMULÁRIO =================
+    // ================= FORMULÁRIO =================
     function preencherCabecalhoNovo() {
       const agora = new Date();
       document.getElementById("dataInspecao").value = agora.toISOString().split("T")[0];
       document.getElementById("horaInspecao").value = agora.toTimeString().slice(0, 5);
-
-      const d = new Date(Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate()));
-      const dayNum = d.getUTCDay() || 7;
-      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-      const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-      document.getElementById("semanaRef").value = `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
 
       const prot = `F229-${agora.getFullYear()}${String(agora.getMonth() + 1).padStart(2, "0")}${String(agora.getDate()).padStart(2, "0")}-${String(agora.getHours()).padStart(2, "0")}${String(agora.getMinutes()).padStart(2, "0")}${String(agora.getSeconds()).padStart(2, "0")}`;
       document.getElementById("protocoloText").innerText = prot;
@@ -1278,20 +1234,20 @@
       const container = document.getElementById("checklistContainer");
       container.innerHTML = "";
       respostas = {};
-      fotosTopicos = {};
+      fotosSecoes = {};
 
-      categorias.forEach((cat, cIdx) => {
-        fotosTopicos[cIdx] = [];
+      secoesChecklist.forEach((sec, sIdx) => {
+        fotosSecoes[sIdx] = [];
         const card = document.createElement("div");
         card.className = "card";
-        card.innerHTML = `<h2>${cat.titulo}</h2>`;
+        card.innerHTML = `<h2>${sec.titulo}</h2>`;
 
-        cat.itens.forEach((texto, iIdx) => {
-          const id = `item_${cIdx}_${iIdx}`;
+        sec.itens.forEach((texto, iIdx) => {
+          const id = `item_${sIdx}_${iIdx}`;
           respostas[id] = {
             id,
-            topicoIdx: cIdx,
-            topicoTitulo: cat.titulo,
+            secaoIdx: sIdx,
+            secaoTitulo: sec.titulo,
             pergunta: texto,
             status: null,
             obs: "",
@@ -1314,33 +1270,33 @@
 
             <div class="nc-box" id="${id}_ncBox">
               <label class="checkbox-inline">
-                <input type="checkbox" id="${id}_reinc" onchange="respostas['${id}'].reincidente = this.checked; salvarRascunho();" />
+                <input type="checkbox" id="${id}_reinc" onchange="respostas['${id}'].reincidente = this.checked; salvarProgresso();" />
                 Item reincidente da inspeção anterior?
               </label>
 
               <div class="form-group">
                 <label>Descrição da Não Conformidade / Ação Imediata:</label>
-                <textarea id="${id}_obs" placeholder="Descreva o desvio encontrado..." oninput="respostas['${id}'].obs = this.value; salvarRascunho();"></textarea>
+                <textarea id="${id}_obs" placeholder="Descreva o problema encontrado..." oninput="respostas['${id}'].obs = this.value; salvarProgresso();"></textarea>
               </div>
 
               <div class="grid-2">
                 <div class="form-group">
                   <label>Criticidade:</label>
-                  <select id="${id}_crit" onchange="respostas['${id}'].criticidade = this.value; salvarRascunho();">
+                  <select id="${id}_crit" onchange="respostas['${id}'].criticidade = this.value; salvarProgresso();">
                     <option value="Baixa">Baixa</option>
                     <option value="Média" selected>Média</option>
-                    <option value="Alta (Risco Grave)">Alta (Risco Grave)</option>
+                    <option value="Alta">Alta</option>
                   </select>
                 </div>
                 <div class="form-group">
                   <label>Prazo para Correção:</label>
-                  <input type="date" id="${id}_prazo" onchange="respostas['${id}'].prazo = this.value; salvarRascunho();" />
+                  <input type="date" id="${id}_prazo" onchange="respostas['${id}'].prazo = this.value; salvarProgresso();" />
                 </div>
               </div>
 
               <div class="form-group" style="margin-bottom:0;">
                 <label>Responsável pela Correção:</label>
-                <input type="text" id="${id}_respAcao" placeholder="Ex: Manutenção / Líder do Setor" oninput="respostas['${id}'].responsavelAcao = this.value; salvarRascunho();" />
+                <input type="text" id="${id}_respAcao" placeholder="Ex: Manutenção / Limpeza / Líder do Setor" oninput="respostas['${id}'].responsavelAcao = this.value; salvarProgresso();" />
               </div>
             </div>
           `;
@@ -1352,14 +1308,14 @@
         evDiv.innerHTML = `
           <div class="evidencias-header">
             <div class="evidencias-title">
-              Evidências Fotográficas do Tópico (<span id="fotoCount_${cIdx}">0</span>/4)
+              Evidências Fotográficas — ${sec.titulo} (<span id="fotoCount_${sIdx}">0</span>/4)
             </div>
-            <input type="file" id="fotoInput_${cIdx}" accept="image/*" style="display:none" onchange="processarFotoTopico(this, ${cIdx})" />
-            <button type="button" id="btnFoto_${cIdx}" class="btn-add-foto" onclick="document.getElementById('fotoInput_${cIdx}').click()">
-              + Adicionar Foto (c/ Timestamp)
+            <input type="file" id="fotoInput_${sIdx}" accept="image/*" style="display:none" onchange="processarFotoSecao(this, ${sIdx})" />
+            <button type="button" id="btnFoto_${sIdx}" class="btn-add-foto" onclick="document.getElementById('fotoInput_${sIdx}').click()">
+              + Adicionar Foto
             </button>
           </div>
-          <div id="fotoGrid_${cIdx}" class="foto-grid"></div>
+          <div id="fotoGrid_${sIdx}" class="foto-grid"></div>
         `;
         card.appendChild(evDiv);
         container.appendChild(card);
@@ -1382,7 +1338,7 @@
 
       document.getElementById(`${id}_ncBox`).classList.toggle("open", status === "NC");
       atualizarIndice();
-      if (!skipSave) salvarRascunho();
+      if (!skipSave) salvarProgresso();
     }
 
     function atualizarIndice() {
@@ -1403,12 +1359,12 @@
     }
 
     // ================= FOTOS COM TIMESTAMP =================
-    function processarFotoTopico(input, cIdx) {
+    function processarFotoSecao(input, sIdx) {
       const file = input.files[0];
       if (!file) return;
 
-      if (fotosTopicos[cIdx].length >= MAX_FOTOS_TOPICO) {
-        alert("Limite de 4 fotos por tópico atingido.");
+      if (fotosSecoes[sIdx].length >= MAX_FOTOS_SECAO) {
+        alert("Limite de 4 fotos por seção atingido.");
         input.value = "";
         return;
       }
@@ -1433,8 +1389,9 @@
           const dataStr = agora.toLocaleDateString("pt-BR");
           const horaStr = agora.toLocaleTimeString("pt-BR");
           const setor = document.getElementById("setor").value || "Setor não definido";
-          const linha = document.getElementById("equipamento").value;
+          const local = document.getElementById("equipamento").value;
           const resp = document.getElementById("responsavel").value || "Alessandra Soares da Silva";
+          const tituloSecao = secoesChecklist[sIdx].titulo;
 
           const barHeight = Math.max(54, Math.round(h * 0.11));
           ctx.fillStyle = "rgba(0, 0, 0, 0.74)";
@@ -1447,19 +1404,19 @@
           ctx.font = `bold ${fontSize}px Arial, sans-serif`;
           ctx.fillText(`PORTALPLAST | F229 (Rev. 29/12/2026) | ${dataStr} ${horaStr}`, 10, h - barHeight + fontSize + 6);
 
-          ctx.font = `${Math.round(fontSize * 0.9)}px Arial, sans-serif`;
+          ctx.font = `${Math.round(fontSize * 0.88)}px Arial, sans-serif`;
           ctx.fillStyle = "#e2e8f0";
-          const localTexto = linha ? `${setor} - ${linha}` : setor;
-          ctx.fillText(`Tópico ${cIdx + 1} | ${localTexto} | Resp.: ${resp.slice(0, 42)}`, 10, h - 10);
+          const localTexto = local ? `${setor} - ${local}` : setor;
+          ctx.fillText(`${tituloSecao} | ${localTexto} | ${resp.slice(0, 38)}`, 10, h - 10);
 
-          fotosTopicos[cIdx].push({
+          fotosSecoes[sIdx].push({
             src: canvas.toDataURL("image/jpeg", 0.76),
             timestamp: `${dataStr} ${horaStr}`,
             legenda: ""
           });
 
-          renderizarFotosTopico(cIdx);
-          salvarRascunho();
+          renderizarFotosSecao(sIdx);
+          salvarProgresso();
           input.value = "";
         };
         img.src = e.target.result;
@@ -1467,32 +1424,32 @@
       reader.readAsDataURL(file);
     }
 
-    function renderizarFotosTopico(cIdx) {
-      const grid = document.getElementById(`fotoGrid_${cIdx}`);
-      const countEl = document.getElementById(`fotoCount_${cIdx}`);
-      const btn = document.getElementById(`btnFoto_${cIdx}`);
+    function renderizarFotosSecao(sIdx) {
+      const grid = document.getElementById(`fotoGrid_${sIdx}`);
+      const countEl = document.getElementById(`fotoCount_${sIdx}`);
+      const btn = document.getElementById(`btnFoto_${sIdx}`);
 
-      const lista = fotosTopicos[cIdx] || [];
+      const lista = fotosSecoes[sIdx] || [];
       countEl.innerText = lista.length;
-      btn.disabled = lista.length >= MAX_FOTOS_TOPICO;
+      btn.disabled = lista.length >= MAX_FOTOS_SECAO;
 
       grid.innerHTML = "";
       lista.forEach((foto, fIdx) => {
         const card = document.createElement("div");
         card.className = "foto-card";
         card.innerHTML = `
-          <button type="button" class="btn-rem-foto" onclick="removerFoto(${cIdx}, ${fIdx})" title="Remover">&times;</button>
+          <button type="button" class="btn-rem-foto" onclick="removerFoto(${sIdx}, ${fIdx})" title="Remover">&times;</button>
           <img src="${foto.src}" alt="Evidência ${fIdx + 1}" />
-          <input type="text" class="foto-caption-input" placeholder="Legenda da foto (opcional)..." value="${escapeHtml(foto.legenda || "")}" oninput="fotosTopicos[${cIdx}][${fIdx}].legenda = this.value; salvarRascunho();" />
+          <input type="text" class="foto-caption-input" placeholder="Descrição da foto (opcional)..." value="${escapeHtml(foto.legenda || "")}" oninput="fotosSecoes[${sIdx}][${fIdx}].legenda = this.value; salvarProgresso();" />
         `;
         grid.appendChild(card);
       });
     }
 
-    function removerFoto(cIdx, fIdx) {
-      fotosTopicos[cIdx].splice(fIdx, 1);
-      renderizarFotosTopico(cIdx);
-      salvarRascunho();
+    function removerFoto(sIdx, fIdx) {
+      fotosSecoes[sIdx].splice(fIdx, 1);
+      renderizarFotosSecao(sIdx);
+      salvarProgresso();
     }
 
     // ================= ASSINATURAS =================
@@ -1531,7 +1488,7 @@
       window.addEventListener("pointerup", () => {
         if (desenhando) {
           desenhando = false;
-          salvarRascunho();
+          salvarProgresso();
         }
       });
     }
@@ -1539,7 +1496,7 @@
     function limparAssinatura(canvasId) {
       const canvas = document.getElementById(canvasId);
       canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
-      salvarRascunho();
+      salvarProgresso();
     }
 
     function restaurarCanvasDeDataUrl(canvasId, dataUrl) {
@@ -1557,42 +1514,35 @@
       img.src = dataUrl;
     }
 
-    // ================= RASCUNHO AUTOMÁTICO =================
+    // ================= PERSISTÊNCIA SILENCIOSA DE PROGRESSO =================
     function coletarEstadoAtual() {
       return {
         protocolo: document.getElementById("protocoloText").innerText,
         responsavel: document.getElementById("responsavel").value,
         data: document.getElementById("dataInspecao").value,
         hora: document.getElementById("horaInspecao").value,
-        semana: document.getElementById("semanaRef").value,
         turno: document.getElementById("turno").value,
         setor: document.getElementById("setor").value,
         equipamento: document.getElementById("equipamento").value,
         obsGerais: document.getElementById("obsGerais").value,
         respostas: JSON.parse(JSON.stringify(respostas)),
-        fotosTopicos: JSON.parse(JSON.stringify(fotosTopicos)),
+        fotosSecoes: JSON.parse(JSON.stringify(fotosSecoes)),
         sigInspetorImg: document.getElementById("sigInspetor").toDataURL("image/png"),
         sigLiderImg: document.getElementById("sigLider").toDataURL("image/png")
       };
     }
 
-    function salvarRascunho() {
-      clearTimeout(draftSaveTimeout);
-      const badge = document.getElementById("draftIndicator");
-      badge.innerText = "Salvando...";
-      draftSaveTimeout = setTimeout(async () => {
+    function salvarProgresso() {
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(async () => {
         try {
-          const dados = coletarEstadoAtual();
-          await dbPut("kv", { key: "draft", value: dados });
-          badge.innerText = "Rascunho salvo";
-        } catch (e) {
-          badge.innerText = "Erro ao salvar";
-        }
+          await dbPut("kv", { key: "progresso_atual", value: coletarEstadoAtual() });
+        } catch (e) {}
       }, 350);
     }
 
-    async function carregarRascunho() {
-      const reg = await dbGet("kv", "draft");
+    async function carregarProgresso() {
+      const reg = await dbGet("kv", "progresso_atual");
       if (!reg || !reg.value) return;
       const d = reg.value;
 
@@ -1600,7 +1550,6 @@
       if (d.responsavel) document.getElementById("responsavel").value = d.responsavel;
       if (d.data) document.getElementById("dataInspecao").value = d.data;
       if (d.hora) document.getElementById("horaInspecao").value = d.hora;
-      if (d.semana) document.getElementById("semanaRef").value = d.semana;
       if (d.turno) document.getElementById("turno").value = d.turno;
       if (d.setor) document.getElementById("setor").value = d.setor;
       if (d.equipamento) document.getElementById("equipamento").value = d.equipamento;
@@ -1625,22 +1574,21 @@
         });
       }
 
-      if (d.fotosTopicos) {
-        Object.keys(d.fotosTopicos).forEach((cIdx) => {
-          fotosTopicos[cIdx] = d.fotosTopicos[cIdx] || [];
-          renderizarFotosTopico(Number(cIdx));
+      if (d.fotosSecoes) {
+        Object.keys(d.fotosSecoes).forEach((sIdx) => {
+          fotosSecoes[sIdx] = d.fotosSecoes[sIdx] || [];
+          renderizarFotosSecao(Number(sIdx));
         });
       }
 
       restaurarCanvasDeDataUrl("sigInspetor", d.sigInspetorImg);
       restaurarCanvasDeDataUrl("sigLider", d.sigLiderImg);
       atualizarIndice();
-      document.getElementById("draftIndicator").innerText = "Rascunho recuperado";
     }
 
-    async function resetarRascunho(semConfirm = false) {
-      if (!semConfirm && !confirm("Deseja limpar todo o rascunho atual para iniciar uma nova inspeção?")) return;
-      await dbDelete("kv", "draft");
+    async function limparFormulario(semConfirm = false) {
+      if (!semConfirm && !confirm("Deseja limpar os dados atuais para iniciar uma nova inspeção?")) return;
+      await dbDelete("kv", "progresso_atual");
       document.getElementById("setor").value = "";
       document.getElementById("equipamento").value = "";
       document.getElementById("obsGerais").value = "";
@@ -1649,15 +1597,14 @@
       limparAssinatura("sigLider");
       preencherCabecalhoNovo();
       criarEstruturaChecklist();
-      document.getElementById("draftIndicator").innerText = "Novo formulário";
       window.scrollTo(0, 0);
     }
 
-    // ================= SALVAR INSPEÇÃO NA PLATAFORMA =================
+    // ================= SALVAR INSPEÇÃO =================
     async function salvarInspecao(gerarPdfDepois) {
       const setor = document.getElementById("setor").value;
       if (!setor) {
-        alert("Por favor, selecione o Setor Inspecionado antes de salvar na plataforma.");
+        alert("Por favor, selecione o Setor Inspecionado antes de salvar.");
         document.getElementById("setor").focus();
         return;
       }
@@ -1665,7 +1612,7 @@
       const listaResp = Object.values(respostas);
       const pend = listaResp.filter((r) => r.status === null).length;
       if (pend > 0) {
-        const prosseguir = confirm(`Existem ${pend} item(ns) ainda não avaliados (Pendente). Deseja salvar esta inspeção mesmo assim?`);
+        const prosseguir = confirm(`Existem ${pend} pergunta(s) ainda sem resposta. Deseja salvar esta inspeção mesmo assim?`);
         if (!prosseguir) return;
       }
 
@@ -1691,17 +1638,17 @@
       };
 
       await dbPut("inspections", registro);
-      await resetarRascunho(true);
+      await limparFormulario(true);
 
       if (gerarPdfDepois) {
         imprimirInspecao(registro);
       } else {
-        alert(`Inspeção ${registro.protocolo} salva com sucesso! O Dashboard já foi atualizado.`);
+        alert(`Inspeção ${registro.protocolo} salva com sucesso!`);
         mudarAba("Dashboard");
       }
     }
 
-    // ================= DASHBOARD GERENCIAL =================
+    // ================= DASHBOARD =================
     async function renderizarDashboard() {
       const todas = await dbGetAll("inspections");
       const filtroSetor = document.getElementById("dashFiltroSetor").value;
@@ -1718,9 +1665,9 @@
       let ncAbertas = 0, ncResolvidas = 0;
 
       const porSetor = {};
-      const porTopico = {};
-      categorias.forEach((cat, idx) => {
-        porTopico[idx] = { titulo: cat.titulo, c: 0, nc: 0 };
+      const porArea = {};
+      secoesChecklist.forEach((sec, idx) => {
+        porArea[idx] = { titulo: sec.titulo, c: 0, nc: 0 };
       });
 
       const listaNCs = [];
@@ -1738,9 +1685,9 @@
         porSetor[insp.setor].nc += insp.totalNC || 0;
 
         Object.values(insp.respostas || {}).forEach((r) => {
-          if (r.topicoIdx !== undefined && porTopico[r.topicoIdx]) {
-            if (r.status === "C") porTopico[r.topicoIdx].c++;
-            if (r.status === "NC") porTopico[r.topicoIdx].nc++;
+          if (r.secaoIdx !== undefined && porArea[r.secaoIdx]) {
+            if (r.status === "C") porArea[r.secaoIdx].c++;
+            if (r.status === "NC") porArea[r.secaoIdx].nc++;
           }
           if (r.status === "NC") {
             if (r.resolvida) ncResolvidas++;
@@ -1766,12 +1713,11 @@
       document.getElementById("kpiTotalNC").innerText = sumNC;
       document.getElementById("kpiSubNC").innerText = `${ncAbertas} abertas / ${ncResolvidas} resolvidas`;
 
-      // Gráfico Donut SVG
       const donutEl = document.getElementById("donutContainer");
       if (totalAval === 0) {
         donutEl.innerHTML = `<div class="empty-state">Nenhuma inspeção lançada para os filtros selecionados.</div>`;
       } else {
-        const circ = 2 * Math.PI * 50; // ~314.16
+        const circ = 2 * Math.PI * 50;
         const pctC = sumC / totalAval;
         const pctNC = sumNC / totalAval;
         const dashC = pctC * circ;
@@ -1803,7 +1749,6 @@
         `;
       }
 
-      // Desempenho por Setor
       const setoresEl = document.getElementById("setoresChart");
       const chavesSetor = Object.keys(porSetor);
       if (chavesSetor.length === 0) {
@@ -1829,19 +1774,18 @@
         }).join("");
       }
 
-      // Tópicos com mais NCs
-      const topicosEl = document.getElementById("topicosChart");
+      const areasEl = document.getElementById("areasChart");
       if (totalInspecoes === 0) {
-        topicosEl.innerHTML = `<div class="empty-state">Sem dados por tópico ainda.</div>`;
+        areasEl.innerHTML = `<div class="empty-state">Sem dados por área avaliada ainda.</div>`;
       } else {
-        const maxNC = Math.max(1, ...Object.values(porTopico).map((t) => t.nc));
-        topicosEl.innerHTML = Object.values(porTopico).map((t) => {
-          const w = Math.round((t.nc / maxNC) * 100);
+        const maxNC = Math.max(1, ...Object.values(porArea).map((a) => a.nc));
+        areasEl.innerHTML = Object.values(porArea).map((a) => {
+          const w = Math.round((a.nc / maxNC) * 100);
           return `
             <div class="bar-row">
               <div class="bar-label-row">
-                <span style="font-size:12px;">${escapeHtml(t.titulo)}</span>
-                <span style="color:${t.nc > 0 ? 'var(--vermelho)' : 'var(--verde-escuro)'};">${t.nc} NC(s)</span>
+                <span style="font-size:12px;">${escapeHtml(a.titulo)}</span>
+                <span style="color:${a.nc > 0 ? 'var(--vermelho)' : 'var(--verde-escuro)'};">${a.nc} NC(s)</span>
               </div>
               <div class="bar-track">
                 <div class="bar-fill-red" style="width:${w}%"></div>
@@ -1851,12 +1795,10 @@
         }).join("");
       }
 
-      // Lista de Controle de Não Conformidades
       const ncListEl = document.getElementById("ncTrackerList");
       if (listaNCs.length === 0) {
         ncListEl.innerHTML = `<div class="empty-state">Nenhuma não conformidade registrada neste filtro.</div>`;
       } else {
-        // Ordenar: abertas primeiro, depois mais recentes
         listaNCs.sort((a, b) => Number(a.item.resolvida) - Number(b.item.resolvida));
         ncListEl.innerHTML = listaNCs.map((entry) => {
           const it = entry.item;
@@ -1904,7 +1846,7 @@
 
       const termo = (document.getElementById("histBusca").value || "").toLowerCase();
       const filtradas = todas.filter((i) => {
-        const texto = `${i.protocolo} ${i.setor} ${i.equipamento} ${i.data} ${i.semana}`.toLowerCase();
+        const texto = `${i.protocolo} ${i.setor} ${i.equipamento} ${i.data}`.toLowerCase();
         return texto.includes(termo);
       });
 
@@ -1917,7 +1859,7 @@
       }
 
       listEl.innerHTML = filtradas.map((insp) => {
-        const totalFotos = Object.values(insp.fotosTopicos || {}).reduce((acc, arr) => acc + (arr ? arr.length : 0), 0);
+        const totalFotos = Object.values(insp.fotosSecoes || {}).reduce((acc, arr) => acc + (arr ? arr.length : 0), 0);
         return `
           <div class="hist-card">
             <div class="hist-header">
@@ -2003,15 +1945,15 @@
       reader.readAsText(file);
     }
 
-    // ================= GERADOR DE PDF OFICIAL (#printSheet) =================
+    // ================= PDF OFICIAL =================
     function imprimirInspecao(insp) {
       const sheet = document.getElementById("printSheet");
 
-      let topicosHtml = "";
-      categorias.forEach((cat, cIdx) => {
-        const itensDoTopico = Object.values(insp.respostas || {}).filter((r) => r.topicoIdx === cIdx);
+      let secoesHtml = "";
+      secoesChecklist.forEach((sec, sIdx) => {
+        const itensDaSecao = Object.values(insp.respostas || {}).filter((r) => r.secaoIdx === sIdx);
 
-        let linhasHtml = itensDoTopico.map((r) => {
+        let linhasHtml = itensDaSecao.map((r) => {
           let statusLabel = "PENDENTE";
           let statusClass = "p-status-pend";
           if (r.status === "C") { statusLabel = "CONFORME"; statusClass = "p-status-c"; }
@@ -2043,11 +1985,11 @@
           `;
         }).join("");
 
-        const fotos = (insp.fotosTopicos && insp.fotosTopicos[cIdx]) || [];
+        const fotos = (insp.fotosSecoes && insp.fotosSecoes[sIdx]) || [];
         let fotosHtml = "";
         if (fotos.length > 0) {
           fotosHtml = `
-            <div style="font-weight:700; font-size:11px; margin-top:4px;">Evidências Fotográficas — ${escapeHtml(cat.titulo)}:</div>
+            <div style="font-weight:700; font-size:11px; margin-top:4px;">Evidências Fotográficas — ${escapeHtml(sec.titulo)}:</div>
             <div class="p-photo-grid">
               ${fotos.map((f, idx) => `
                 <div class="p-photo-item">
@@ -2062,9 +2004,9 @@
           `;
         }
 
-        topicosHtml += `
-          <div class="p-topic-block">
-            <div class="p-topic-title">${escapeHtml(cat.titulo)}</div>
+        secoesHtml += `
+          <div class="p-section-block">
+            <div class="p-section-title">${escapeHtml(sec.titulo)}</div>
             <table class="p-check-table">
               <tbody>${linhasHtml}</tbody>
             </table>
@@ -2096,20 +2038,20 @@
             <td><strong>Conformidade:</strong> <strong style="font-size:12px;">${insp.score}%</strong> (${insp.totalC} C / ${insp.totalNC} NC / ${insp.totalNA} N/A)</td>
           </tr>
           <tr>
-            <td><strong>Data/Hora:</strong> ${formatarDataBR(insp.data)} às ${escapeHtml(insp.hora || "")}</td>
-            <td><strong>Semana Ref.:</strong> ${escapeHtml(insp.semana || "-")}</td>
+            <td><strong>Data:</strong> ${formatarDataBR(insp.data)}</td>
+            <td><strong>Horário:</strong> ${escapeHtml(insp.hora || "-")}</td>
             <td><strong>Turno:</strong> ${escapeHtml(insp.turno || "-")}</td>
           </tr>
           <tr>
             <td colspan="2"><strong>Setor:</strong> ${escapeHtml(insp.setor)}</td>
-            <td><strong>Máquina/Local:</strong> ${escapeHtml(insp.equipamento || "-")}</td>
+            <td><strong>Local / Máquina:</strong> ${escapeHtml(insp.equipamento || "-")}</td>
           </tr>
         </table>
 
-        ${topicosHtml}
+        ${secoesHtml}
 
         <div style="border:1px solid #999; padding:8px; margin-top:8px; page-break-inside:avoid;">
-          <strong>Parecer Técnico / Observações Gerais:</strong>
+          <strong>Observações Gerais:</strong>
           <div style="margin-top:4px; min-height:24px;">${escapeHtml(insp.obsGerais || "Sem observações adicionais.")}</div>
         </div>
 
@@ -2123,13 +2065,13 @@
           <div class="p-sig-box">
             ${insp.sigLiderImg ? `<img src="${insp.sigLiderImg}" />` : "<div style='height:85px;'></div>"}
             <div style="border-top:1px solid #333; margin-top:4px; padding-top:4px; font-size:10px;">
-              <strong>Líder / Supervisor do Setor</strong><br/>Ciente da Inspeção
+              <strong>Responsável do Setor</strong><br/>Ciente da Inspeção
             </div>
           </div>
         </div>
 
         <div style="text-align:center; font-size:9px; color:#555; margin-top:12px;">
-          Evidência física gerada pela Plataforma Portalplast SST — Código F229 | Revisão 29/12/2026
+          Evidência física — Portalplast | Código F229 | Revisão 29/12/2026
         </div>
       `;
 
@@ -2151,7 +2093,7 @@
       return `${d}/${m}/${y}`;
     }
 
-    // ================= BOOT DA PLATAFORMA =================
+    // ================= INICIALIZAÇÃO =================
     (async function init() {
       await abrirDB();
 
@@ -2166,7 +2108,7 @@
       configurarAssinatura("sigInspetor");
       configurarAssinatura("sigLider");
 
-      await carregarRascunho();
+      await carregarProgresso();
     })();
   </script>
 </body>
