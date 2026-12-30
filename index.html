@@ -32,6 +32,18 @@
       padding-bottom: 82px;
     }
 
+    /* INPUT DE ARQUIVO ACESSÍVEL (FUNCIONA EM TODOS OS CELULARES) */
+    .hidden-file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
     /* TOPBAR */
     .app-topbar {
       background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
@@ -386,20 +398,42 @@
       color: #343a40;
     }
 
+    .foto-btns-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .btn-add-foto {
+      display: inline-block;
       background: var(--verde);
       color: #fff;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 6px;
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 0;
+      user-select: none;
+    }
+
+    .btn-add-gal {
+      display: inline-block;
+      background: #fff;
+      color: #343a40;
+      border: 1px solid var(--cinza-borda);
+      padding: 9px 12px;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      margin-bottom: 0;
+      user-select: none;
     }
 
-    .btn-add-foto:disabled {
-      background: #adb5bd;
-      cursor: not-allowed;
+    .btn-disabled {
+      opacity: 0.45;
+      pointer-events: none;
     }
 
     .foto-grid {
@@ -429,6 +463,17 @@
       object-fit: contain;
       border-radius: 4px;
       display: block;
+    }
+
+    .foto-time-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--verde-escuro);
+      background: var(--verde-claro);
+      padding: 3px 6px;
+      border-radius: 4px;
+      margin-top: 5px;
+      display: inline-block;
     }
 
     .foto-caption-input {
@@ -797,7 +842,6 @@
 </head>
 <body>
 
-  <!-- INTERFACE DA PLATAFORMA -->
   <div id="appShell">
     <header class="app-topbar">
       <div>
@@ -817,10 +861,10 @@
               <div id="logoPlaceholder" class="logo-placeholder">
                 Logotipo <strong>Portalplast</strong>
               </div>
-              <input type="file" id="logoInput" accept="image/*" style="display:none" />
-              <button type="button" class="btn-logo" onclick="document.getElementById('logoInput').click()">
+              <input type="file" id="logoInput" accept="image/*" class="hidden-file" />
+              <label for="logoInput" class="btn-logo" style="margin-bottom:0;">
                 Carregar / Alterar Logo
-              </button>
+              </label>
               <div style="font-size:11px; color:#555; margin-top:5px;">
                 PORTALPLAST — IND. E COM. DE LAMINADOS PLÁSTICOS LTDA.
               </div>
@@ -904,10 +948,8 @@
           </div>
         </div>
 
-        <!-- PERGUNTAS GERADAS VIA JS -->
         <div id="checklistContainer"></div>
 
-        <!-- CONCLUSÃO E ASSINATURAS -->
         <div class="card">
           <h2>Observações Gerais e Assinaturas</h2>
           <div class="form-group">
@@ -1024,10 +1066,10 @@
             <button type="button" class="btn-primary" style="padding:10px; font-size:13px;" onclick="exportarBackup()">
               Exportar Backup (.json)
             </button>
-            <button type="button" class="btn-secondary" style="padding:10px; font-size:13px;" onclick="document.getElementById('importInput').click()">
+            <label for="importInput" class="btn-secondary" style="padding:10px; font-size:13px; text-align:center; margin-bottom:0;">
               Importar Backup (.json)
-            </button>
-            <input type="file" id="importInput" accept=".json,application/json" style="display:none" onchange="importarBackup(this)" />
+            </label>
+            <input type="file" id="importInput" accept=".json,application/json" class="hidden-file" onchange="importarBackup(this)" />
           </div>
         </div>
 
@@ -1041,7 +1083,6 @@
       </section>
     </div>
 
-    <!-- MENU INFERIOR -->
     <nav class="bottom-nav">
       <button type="button" class="nav-btn active" id="navForm" onclick="mudarAba('Form')">
         <span class="nav-icon">📝</span>
@@ -1058,7 +1099,6 @@
     </nav>
   </div>
 
-  <!-- FOLHA OFICIAL PARA PDF -->
   <div id="printSheet"></div>
 
   <script>
@@ -1124,7 +1164,6 @@
     let fotosSecoes = {};
     let saveTimeout = null;
 
-    // ================= BANCO DE DADOS =================
     function abrirDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -1181,7 +1220,6 @@
       });
     }
 
-    // ================= NAVEGAÇÃO =================
     function mudarAba(aba) {
       document.querySelectorAll(".view-section").forEach((el) => el.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach((el) => el.classList.remove("active"));
@@ -1194,7 +1232,6 @@
       if (aba === "Historico") renderizarHistorico();
     }
 
-    // ================= LOGO =================
     document.getElementById("logoInput").addEventListener("change", function (e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -1220,7 +1257,6 @@
       }
     }
 
-    // ================= FORMULÁRIO =================
     function preencherCabecalhoNovo() {
       const agora = new Date();
       document.getElementById("dataInspecao").value = agora.toISOString().split("T")[0];
@@ -1310,10 +1346,17 @@
             <div class="evidencias-title">
               Evidências Fotográficas — ${sec.titulo} (<span id="fotoCount_${sIdx}">0</span>/4)
             </div>
-            <input type="file" id="fotoInput_${sIdx}" accept="image/*" style="display:none" onchange="processarFotoSecao(this, ${sIdx})" />
-            <button type="button" id="btnFoto_${sIdx}" class="btn-add-foto" onclick="document.getElementById('fotoInput_${sIdx}').click()">
-              + Adicionar Foto
-            </button>
+            <div class="foto-btns-wrap">
+              <label for="fotoCam_${sIdx}" id="lblCam_${sIdx}" class="btn-add-foto" onclick="return validarLimiteFoto(event, ${sIdx})">
+                📷 Tirar Foto (Câmera)
+              </label>
+              <input type="file" id="fotoCam_${sIdx}" accept="image/*" capture="environment" class="hidden-file" onchange="processarFotoSecao(this, ${sIdx})" />
+
+              <label for="fotoGal_${sIdx}" id="lblGal_${sIdx}" class="btn-add-gal" onclick="return validarLimiteFoto(event, ${sIdx})">
+                🖼️ Galeria
+              </label>
+              <input type="file" id="fotoGal_${sIdx}" accept="image/*" class="hidden-file" onchange="processarFotoSecao(this, ${sIdx})" />
+            </div>
           </div>
           <div id="fotoGrid_${sIdx}" class="foto-grid"></div>
         `;
@@ -1322,6 +1365,15 @@
       });
 
       atualizarIndice();
+    }
+
+    function validarLimiteFoto(event, sIdx) {
+      if ((fotosSecoes[sIdx] || []).length >= MAX_FOTOS_SECAO) {
+        event.preventDefault();
+        alert("Limite máximo de 4 fotos por seção atingido.");
+        return false;
+      }
+      return true;
     }
 
     function marcarStatus(id, status, skipSave = false) {
@@ -1358,7 +1410,7 @@
       document.getElementById("scoreText").innerText = pct + "%";
     }
 
-    // ================= FOTOS COM TIMESTAMP =================
+    // ================= FOTOS COM TIMESTAMP (DATA E HORA) =================
     function processarFotoSecao(input, sIdx) {
       const file = input.files[0];
       if (!file) return;
@@ -1393,24 +1445,24 @@
           const resp = document.getElementById("responsavel").value || "Alessandra Soares da Silva";
           const tituloSecao = secoesChecklist[sIdx].titulo;
 
-          const barHeight = Math.max(54, Math.round(h * 0.11));
-          ctx.fillStyle = "rgba(0, 0, 0, 0.74)";
+          const barHeight = Math.max(58, Math.round(h * 0.12));
+          ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
           ctx.fillRect(0, h - barHeight, w, barHeight);
           ctx.fillStyle = "#009944";
           ctx.fillRect(0, h - barHeight, w, 3);
 
-          const fontSize = Math.max(12, Math.round(w * 0.022));
+          const fontSize = Math.max(13, Math.round(w * 0.023));
           ctx.fillStyle = "#ffffff";
           ctx.font = `bold ${fontSize}px Arial, sans-serif`;
-          ctx.fillText(`PORTALPLAST | F229 (Rev. 29/12/2026) | ${dataStr} ${horaStr}`, 10, h - barHeight + fontSize + 6);
+          ctx.fillText(`PORTALPLAST | F229 | DATA E HORA: ${dataStr} ${horaStr}`, 10, h - barHeight + fontSize + 6);
 
-          ctx.font = `${Math.round(fontSize * 0.88)}px Arial, sans-serif`;
+          ctx.font = `${Math.round(fontSize * 0.86)}px Arial, sans-serif`;
           ctx.fillStyle = "#e2e8f0";
           const localTexto = local ? `${setor} - ${local}` : setor;
-          ctx.fillText(`${tituloSecao} | ${localTexto} | ${resp.slice(0, 38)}`, 10, h - 10);
+          ctx.fillText(`${tituloSecao} | ${localTexto} | ${resp.slice(0, 36)}`, 10, h - 10);
 
           fotosSecoes[sIdx].push({
-            src: canvas.toDataURL("image/jpeg", 0.76),
+            src: canvas.toDataURL("image/jpeg", 0.78),
             timestamp: `${dataStr} ${horaStr}`,
             legenda: ""
           });
@@ -1427,11 +1479,15 @@
     function renderizarFotosSecao(sIdx) {
       const grid = document.getElementById(`fotoGrid_${sIdx}`);
       const countEl = document.getElementById(`fotoCount_${sIdx}`);
-      const btn = document.getElementById(`btnFoto_${sIdx}`);
+      const lblCam = document.getElementById(`lblCam_${sIdx}`);
+      const lblGal = document.getElementById(`lblGal_${sIdx}`);
 
       const lista = fotosSecoes[sIdx] || [];
       countEl.innerText = lista.length;
-      btn.disabled = lista.length >= MAX_FOTOS_SECAO;
+
+      const atingiuLimite = lista.length >= MAX_FOTOS_SECAO;
+      lblCam.classList.toggle("btn-disabled", atingiuLimite);
+      lblGal.classList.toggle("btn-disabled", atingiuLimite);
 
       grid.innerHTML = "";
       lista.forEach((foto, fIdx) => {
@@ -1440,6 +1496,7 @@
         card.innerHTML = `
           <button type="button" class="btn-rem-foto" onclick="removerFoto(${sIdx}, ${fIdx})" title="Remover">&times;</button>
           <img src="${foto.src}" alt="Evidência ${fIdx + 1}" />
+          <div class="foto-time-badge">🕒 ${escapeHtml(foto.timestamp)}</div>
           <input type="text" class="foto-caption-input" placeholder="Descrição da foto (opcional)..." value="${escapeHtml(foto.legenda || "")}" oninput="fotosSecoes[${sIdx}][${fIdx}].legenda = this.value; salvarProgresso();" />
         `;
         grid.appendChild(card);
@@ -1514,7 +1571,7 @@
       img.src = dataUrl;
     }
 
-    // ================= PERSISTÊNCIA SILENCIOSA DE PROGRESSO =================
+    // ================= PERSISTÊNCIA SILENCIOSA =================
     function coletarEstadoAtual() {
       return {
         protocolo: document.getElementById("protocoloText").innerText,
